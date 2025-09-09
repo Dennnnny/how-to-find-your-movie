@@ -1,7 +1,17 @@
+import { Outlet, Route, Routes } from 'react-router'
+
 export default function App() {
   return (
-    <>
-      <p className='border-1 border-red-500'>Hello world</p>
-    </>
+    <Routes>
+      <Route
+        element={
+          <>
+            layout <Outlet />
+          </>
+        }
+      >
+        <Route path='/' element={<>index page??</>} />
+      </Route>
+    </Routes>
   )
 }
