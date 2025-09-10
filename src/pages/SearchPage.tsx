@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useMovies } from '../hooks/useMovies'
 import { useCallback, useEffect, useRef } from 'react'
 
@@ -6,7 +6,7 @@ export default function SearchPage() {
   const [searchParams] = useSearchParams()
   const query = searchParams.get('query')
   const { movies, isLoading, isLoadingMore, hasMore, loadMore, error } = useMovies(query)
-
+  const navigate = useNavigate()
   const observerRef = useRef<HTMLDivElement | null>(null)
 
   const lastLoadTime = useRef(0)
@@ -53,7 +53,13 @@ export default function SearchPage() {
       <h1 className='text-2xl mb-4'>Search results for: {query}</h1>
       <div className='flex flex-wrap gap-4'>
         {movies.map(movie => (
-          <div key={movie.id} className='border w-50 h-50 p-2'>
+          <div
+            key={movie.id}
+            className='border w-50 h-50 p-2'
+            onClick={() => {
+              navigate(`/movie/${movie.id}`)
+            }}
+          >
             {movie.original_title}
           </div>
         ))}

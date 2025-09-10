@@ -1,7 +1,6 @@
 import useSWRInfinite from 'swr/infinite'
-import type { TmdbMovie, TmdbResponse } from '../types'
-
-const TMDB_API_BASE = 'https://api.themoviedb.org/3'
+import type { TmdbResponse } from '../types'
+import { TMDB_API_BASE } from '../utils'
 
 const fetcher = async (url: string): Promise<TmdbResponse> => {
   const options = {
@@ -26,11 +25,14 @@ export const useMovies = (query: string | null) => {
     return `${TMDB_API_BASE}/search/movie?query=${encodeURIComponent(query)}&page=${pageIndex + 1}`
   }
 
-  const { data, error, isLoading, size, setSize, isValidating } = useSWRInfinite(getKey, fetcher, {
+  const { data, error, isLoading, size, setSize, isValidating } = useSWRInfinite<
+    TmdbResponse,
+    Error
+  >(getKey, fetcher, {
     revalidateFirstPage: false,
   })
 
-  const movies: TmdbMovie[] = data ? data.flatMap(page => page.results ?? []) : []
+  const movies = data ? data.flatMap(page => page.results ?? []) : []
   const hasMore = data ? data[data.length - 1]?.total_pages > size : false
   const isLoadingMore = isValidating
 
