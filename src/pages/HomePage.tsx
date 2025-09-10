@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
 import { useOutsideClick } from '../hooks/useOutsideClick'
+import { useNavigate } from 'react-router'
 
 export default function HomePage() {
   const [keyword, setKeyword] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const inputRef = useRef<HTMLDivElement | null>(null)
+  const navigate = useNavigate()
 
   useOutsideClick(inputRef, () => {
     if (searchOpen) {
@@ -52,13 +54,13 @@ export default function HomePage() {
               <li>結果19</li>
               <li>結果10</li>
             </ul>
-            <button className='border-1'>搜尋</button>
+            <button className='border-1' onClick={() => { navigate(`/search?query=${keyword}`) }}>搜尋</button>
             <button className='border-1'>好手氣</button>
           </div>
         )}
       </div>
       <div className='flex gap-2'>
-        <button className='border-1'>搜尋</button>
+        <button className='border-1' onClick={() => { navigate(`/search?query=${keyword}`) }}>搜尋</button>
         <button className='border-1'>好手氣</button>
       </div>
     </div>
