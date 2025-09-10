@@ -32,14 +32,14 @@ export const useMovies = (query: string | null) => {
 
   const movies: TmdbMovie[] = data ? data.flatMap(page => page.results ?? []) : []
   const hasMore = data ? data[data.length - 1]?.total_pages > size : false
-  const isLoadingMore = isValidating && !!data && data.length === size
+  const isLoadingMore = isValidating
 
   return {
     movies,
     isLoading,
     error,
     hasMore,
-    loadMore: () => setSize(_size => _size + 1),
+    loadMore: () => setSize(size + 1),
     isLoadingMore,
   }
 }

@@ -1,16 +1,51 @@
 import { useSearchParams } from 'react-router'
 import { useMovies } from '../hooks/useMovies'
+import { useCallback, useEffect, useRef } from 'react'
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams()
   const query = searchParams.get('query')
   const { movies, isLoading, isLoadingMore, hasMore, loadMore, error } = useMovies(query)
-  if (isLoading) {
-    return <>loading</>
-  }
+
+  const observerRef = useRef<HTMLDivElement | null>(null)
+
+  const lastLoadTime = useRef(0)
+  const THROTTLE_DELAY = 500
+
+  const throttledLoadMore = useCallback(() => {
+    const now = Date.now()
+    if (now - lastLoadTime.current < THROTTLE_DELAY) {
+      return
+    }
+    if (!hasMore || isLoadingMore || isLoading) {
+      return
+    }
+    lastLoadTime.current = now
+    loadMore()
+  }, [hasMore, isLoadingMore, isLoading, loadMore])
+
+  useEffect(() => {
+    const element = observerRef.current
+    if (!element) return
+
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries[0].isIntersecting) {
+          throttledLoadMore()
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [hasMore, isLoadingMore, isLoading, throttledLoadMore])
 
   if (error) {
-    return <>{error}</>
+    return <>{error.message}</>
   }
 
   return (
@@ -23,22 +58,15 @@ export default function SearchPage() {
           </div>
         ))}
       </div>
-      {hasMore && (
-        <div className='mt-4 text-center'>
-          <button
-            onClick={loadMore}
-            disabled={isLoadingMore}
-            className='px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 disabled:bg-gray-400'
-          >
-            {isLoadingMore ? 'Loading...' : 'Load More'}
-          </button>
-        </div>
-      )}
-      {!hasMore && movies.length > 0 && !isLoading && (
-        <div className='mt-4 text-center text-gray-500'>No more results to load</div>
-      )}
       {movies.length === 0 && !isLoading && (
         <div className='mt-4 text-center text-gray-500'>No results found</div>
+      )}
+      {hasMore && <div ref={observerRef} className='h-10' />}
+      {isLoadingMore && (
+        <div className='mt-4 text-center text-gray-500 text-4xl'>Loading more...</div>
+      )}
+      {!hasMore && movies.length > 0 && !isLoadingMore && (
+        <div className='mt-4 text-center text-gray-500'>No more results to load</div>
       )}
     </div>
   )
