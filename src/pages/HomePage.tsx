@@ -19,6 +19,7 @@ export default function HomePage() {
       <div>How to find your Movie</div>
       <div className='relative' ref={inputRef}>
         <input
+          data-testid='search-input'
           className='border '
           value={keyword}
           onChange={e => {
@@ -29,7 +30,10 @@ export default function HomePage() {
           }}
         />
         {searchOpen && (
-          <div className='fixed left-0 top-0 bottom-0 md:absolute md:top-auto md:bottom-auto z-10 md:max-h-[40dvh] w-full bg-amber-100'>
+          <div
+            data-testid='search-menu'
+            className='fixed left-0 top-0 bottom-0 md:absolute md:top-auto md:bottom-auto z-10 md:max-h-[40dvh] w-full bg-amber-100'
+          >
             <div className='md:hidden flex items-center gap-2 border-b-1 mx-2'>
               <span
                 className=''
@@ -57,7 +61,7 @@ export default function HomePage() {
             <button
               className='border-1'
               onClick={() => {
-                navigate(`/search?query=${keyword}`)
+                navigate(`/search?query=${encodeURIComponent(keyword)}`)
               }}
             >
               搜尋
@@ -70,7 +74,7 @@ export default function HomePage() {
         <button
           className='border-1'
           onClick={() => {
-            navigate(`/search?query=${keyword}`)
+            navigate(`/search?query=${encodeURIComponent(keyword)}`)
           }}
         >
           搜尋
