@@ -1,6 +1,8 @@
 import { useNavigate, useSearchParams } from 'react-router'
 import { useMovies } from '../hooks/useMovies'
 import { useCallback, useEffect, useRef } from 'react'
+import { useLocalStorage } from '../hooks/useLocalStorage'
+import type { FavoriteMovie } from '../types'
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams()
@@ -8,6 +10,7 @@ export default function SearchPage() {
   const { movies, isLoading, isLoadingMore, hasMore, loadMore, error } = useMovies(query)
   const navigate = useNavigate()
   const observerRef = useRef<HTMLDivElement | null>(null)
+  const { getValue, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
 
   const lastLoadTime = useRef(0)
   const THROTTLE_DELAY = 500
@@ -60,7 +63,17 @@ export default function SearchPage() {
               navigate(`/movie/${movie.id}`)
             }}
           >
-            {movie.original_title}
+            <p>{movie.original_title}</p>
+            <span
+              className='border-1 p-1'
+              onClick={e => {
+                e.stopPropagation()
+                const prevMovie = getValue ?? []
+                setValue([...prevMovie, { id: `${movie.id}`, title: movie.title }])
+              }}
+            >
+              收藏
+            </span>
           </div>
         ))}
       </div>

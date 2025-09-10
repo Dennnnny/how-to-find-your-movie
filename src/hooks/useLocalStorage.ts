@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 
-export const useLocalStorage = <T>(key: string, initialValue: T) => {
-  const [storedValue, setStoredValue] = useState<T>(() => {
+export const useLocalStorage = <T>(key: string, initialValue?: T) => {
+  const [storedValue, setStoredValue] = useState<T | undefined>(() => {
     try {
       if (typeof window === 'undefined') {
         return initialValue
@@ -15,7 +15,7 @@ export const useLocalStorage = <T>(key: string, initialValue: T) => {
   })
 
   const setValue = useCallback(
-    (value: T | ((val: T) => T)) => {
+    (value: T | ((val: T | undefined) => T)) => {
       try {
         const valueToStore = value instanceof Function ? value(storedValue) : value
         setStoredValue(valueToStore)
@@ -34,12 +34,16 @@ export const useLocalStorage = <T>(key: string, initialValue: T) => {
     try {
       if (typeof window !== 'undefined') {
         window.localStorage.removeItem(key)
-        setStoredValue(initialValue)
+        setStoredValue(initialValue !== undefined ? initialValue : undefined)
       }
     } catch (error) {
       console.error(`Error removing localStorage key "${key}":`, error)
     }
   }, [key, initialValue])
 
-  return { getValue: storedValue, setValue, removeValue }
+  return {
+    getValue: storedValue,
+    setValue,
+    removeValue,
+  }
 }

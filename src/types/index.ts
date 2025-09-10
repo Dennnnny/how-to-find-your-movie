@@ -74,3 +74,10 @@ export type TmdbMovieDetail = {
   vote_average: number
   vote_count: number
 }
+
+// localstorage favorite types
+
+export type FavoriteMovie = {
+  id: string
+  title: string
+}

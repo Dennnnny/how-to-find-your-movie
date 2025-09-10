@@ -1,26 +1,15 @@
 import { useNavigate } from 'react-router'
 import { useLocalStorage } from '../hooks/useLocalStorage'
-
-const mockFavoriteMovies = [
-  { id: '123', title: '測試電影' },
-  { id: '321', title: '測試電影2' },
-  { id: '3245', title: '測試電影3' },
-  { id: '653', title: '測試電影4' },
-  { id: '125', title: '測試電影5' },
-  { id: '6534', title: '測試電影6' },
-]
+import type { FavoriteMovie } from '../types'
 
 export default function FavoritePage() {
   const navigate = useNavigate()
-  const { getValue: favoriteMovies } = useLocalStorage<{ id: string; title: string }[]>(
-    'movies',
-    mockFavoriteMovies
-  )
+  const { getValue: favoriteMovies } = useLocalStorage<FavoriteMovie[]>('movies')
 
   return (
     <>
       <ul>
-        {favoriteMovies.map(movie => {
+        {favoriteMovies?.map(movie => {
           return (
             <li key={movie.id} onClick={() => navigate(`/movie/${movie.id}`)}>
               {movie.title}
