@@ -6,7 +6,7 @@ export const useOutsideClick = <T extends HTMLElement>(
 ) => {
   useEffect(() => {
     const handleClickOutside = (evt: MouseEvent) => {
-      if (ref.current && !ref.current.contains(evt.target as Node)) {
+      if (ref.current && evt.target && !ref.current.contains(evt.target as Node)) {
         callback()
       }
     }
