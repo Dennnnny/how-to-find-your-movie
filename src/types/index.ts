@@ -14,3 +14,10 @@ export type TmdbMovie = {
   vote_average: number
   vote_count: number
 }
+
+export type TmdbResponse = {
+  page: number
+  results: TmdbMovie[]
+  total_pages: number
+  total_results: number
+}
