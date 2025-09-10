@@ -1,5 +1,5 @@
+import { useOutsideClick } from '@/hooks/useOutsideClick'
 import { useRef, useState } from 'react'
-import { useOutsideClick } from '../hooks/useOutsideClick'
 import { useNavigate } from 'react-router'
 
 export default function HomePage() {

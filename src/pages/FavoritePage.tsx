@@ -1,6 +1,4 @@
 import { useNavigate } from 'react-router'
-import { useLocalStorage } from '../hooks/useLocalStorage'
-import type { FavoriteMovie } from '../types'
 import {
   DndContext,
   closestCenter,
@@ -14,6 +12,8 @@ import {
 } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
 import { useCallback } from 'react'
+import type { FavoriteMovie } from '@/types'
+import { useLocalStorage } from '@/hooks/useLocalStorage'
 
 const DraggableMovie = ({ movie, index }: { movie: FavoriteMovie; index: number }) => {
   const navigate = useNavigate()

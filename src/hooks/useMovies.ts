@@ -1,6 +1,6 @@
+import type { TmdbResponse } from '@/types'
+import { TMDB_API_BASE } from '@/utils'
 import useSWRInfinite from 'swr/infinite'
-import type { TmdbResponse } from '../types'
-import { TMDB_API_BASE } from '../utils'
 
 const fetcher = async (url: string): Promise<TmdbResponse> => {
   const options = {

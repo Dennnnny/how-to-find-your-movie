@@ -1,6 +1,6 @@
+import type { TmdbMovieDetail } from '@/types'
+import { TMDB_API_BASE } from '@/utils'
 import useSWR from 'swr'
-import type { TmdbMovieDetail } from '../types'
-import { TMDB_API_BASE } from '../utils'
 
 const fetcher = async (url: string): Promise<TmdbMovieDetail> => {
   const options = {

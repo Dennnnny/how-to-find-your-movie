@@ -1,8 +1,8 @@
+import { useLocalStorage } from '@/hooks/useLocalStorage'
+import { useMovieDetail } from '@/hooks/useMovieDetail'
+import type { FavoriteMovie } from '@/types'
+import { TMDB_IMG_URL_BASE } from '@/utils'
 import { useNavigate, useParams } from 'react-router'
-import { useMovieDetail } from '../hooks/useMovieDetail'
-import { TMDB_IMG_URL_BASE } from '../utils'
-import { useLocalStorage } from '../hooks/useLocalStorage'
-import type { FavoriteMovie } from '../types'
 
 export default function DetailPage() {
   const { movieId } = useParams()

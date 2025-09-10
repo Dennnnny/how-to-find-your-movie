@@ -1,8 +1,8 @@
 import { useNavigate, useSearchParams } from 'react-router'
-import { useMovies } from '../hooks/useMovies'
 import { useCallback, useEffect, useRef } from 'react'
-import { useLocalStorage } from '../hooks/useLocalStorage'
-import type { FavoriteMovie } from '../types'
+import type { FavoriteMovie } from '@/types'
+import { useMovies } from '@/hooks/useMovies'
+import { useLocalStorage } from '@/hooks/useLocalStorage'
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams()
