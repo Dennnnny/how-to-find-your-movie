@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import SearchPage from './pages/SearchPage'
 import DetailPage from './pages/DetailPage'
 import FavoritePage from './pages/FavoritePage'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path='/search' element={<SearchPage />} />
         <Route path='/movie/:movieId' element={<DetailPage />} />
         <Route path='/favorite' element={<FavoritePage />} />
+        <Route path='*' element={<NotFound />} />
       </Route>
     </Routes>
   )
