@@ -76,7 +76,7 @@ describe('DetailPage', () => {
     render(<DetailPage />, { wrapper })
 
     // 斷言 loading 文字顯示
-    expect(screen.getByTestId('loading')).toHaveTextContent('loading')
+    expect(screen.getByTestId('loading')).toHaveTextContent('載入中...')
   })
 
   it('當發生錯誤時，顯示錯誤訊息', () => {
@@ -99,7 +99,7 @@ describe('DetailPage', () => {
       movieDetail: {
         id: 1,
         title: 'Test Movie',
-        backdrop_path: '/path.jpg',
+        poster_path: '/path.jpg',
         imdb_id: 'tt123',
       },
       isLoading: false,
@@ -117,10 +117,34 @@ describe('DetailPage', () => {
         'src',
         expect.stringContaining('/path.jpg')
       )
-      expect(screen.getByTestId('movie-image')).toHaveAttribute('alt', 'tt123')
+      expect(screen.getByTestId('movie-image')).toHaveAttribute('alt', 'Test Movie')
       // 斷言按鈕存在
       expect(screen.getByTestId('back-button')).toBeInTheDocument()
       expect(screen.getByTestId('favorite-button')).toBeInTheDocument()
+    })
+  })
+  it('當成功載入資料，卻沒有電影海報時，使用預設圖片', async () => {
+    // 模擬 useMovieDetail 返回有效資料
+    mocks.mockUseMovieDetail.mockReturnValue({
+      movieDetail: {
+        id: 1,
+        title: 'Test Movie',
+        poster_path: null,
+        imdb_id: 'tt123',
+      },
+      isLoading: false,
+      error: null,
+    })
+
+    render(<DetailPage />, { wrapper })
+
+    // 等待渲染完成
+    await waitFor(() => {
+      // 斷言圖片
+      expect(screen.getByTestId('movie-image')).toHaveAttribute(
+        'src',
+        expect.stringContaining('https://picsum.photos/id/1025/300/450')
+      )
     })
   })
 
