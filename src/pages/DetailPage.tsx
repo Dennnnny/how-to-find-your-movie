@@ -11,22 +11,28 @@ export default function DetailPage() {
   const { getValue, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
 
   if (isLoading) {
-    return <>loading</>
+    return <div data-testid='loading'>loading</div>
   }
 
   if (error) {
-    return <>{error.message}</>
+    return <div data-testid='error'>{error.message}</div>
   }
 
   return (
     <section>
-      <button onClick={() => navigate(-1)}>Back</button>
-      <h1 className='text-2xl'>{movieDetail?.title}</h1>
+      <button data-testid='back-button' onClick={() => navigate(-1)}>
+        Back
+      </button>
+      <h1 data-testid='movie-title' className='text-2xl'>
+        {movieDetail?.title}
+      </h1>
       <img
+        data-testid='movie-image'
         alt={movieDetail?.imdb_id ?? ''}
         src={`${TMDB_IMG_URL_BASE}${movieDetail?.backdrop_path}`}
       />
       <button
+        data-testid='favorite-button'
         className='border-1 p-1'
         onClick={() => {
           const prevMovies = getValue ?? []
