@@ -1,3 +1,4 @@
+import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useOutsideClick } from '@/hooks/useOutsideClick'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -7,12 +8,20 @@ export default function HomePage() {
   const [searchOpen, setSearchOpen] = useState(false)
   const inputRef = useRef<HTMLDivElement | null>(null)
   const navigate = useNavigate()
+  const { getValue: search_keywords, setValue } = useLocalStorage<string[]>('search_keywords')
 
   useOutsideClick(inputRef, () => {
     if (searchOpen) {
       setSearchOpen(false)
     }
   })
+
+  const handleSearch = () => {
+    if (keyword.trim().length === 0) return
+    const prevKeywords = search_keywords ?? []
+    setValue([...new Set([...prevKeywords, keyword])])
+    navigate(`/search?query=${encodeURIComponent(keyword)}`)
+  }
 
   return (
     <div className='border border-red-600 h-full flex flex-col items-center pt-20 md:pt-0 md:justify-center gap-4 '>
@@ -29,7 +38,7 @@ export default function HomePage() {
             setSearchOpen(true)
           }}
         />
-        {searchOpen && (
+        {searchOpen && search_keywords && search_keywords.length > 0 && (
           <div
             data-testid='search-menu'
             className='fixed left-0 top-0 bottom-0 md:absolute md:top-auto md:bottom-auto z-10 md:max-h-[40dvh] w-full bg-amber-100'
@@ -41,30 +50,31 @@ export default function HomePage() {
                   setSearchOpen(false)
                 }}
               >
-                {' '}
                 &larr;
               </span>
-              <input className=' py-2 flex-grow outline-0' />
+              <input
+                value={keyword}
+                onChange={e => {
+                  setKeyword(e.target.value)
+                }}
+                className=' py-2 flex-grow outline-0'
+              />
             </div>
             <ul className=''>
-              <li>結果1</li>
-              <li>結果12</li>
-              <li>結果13</li>
-              <li>結果14</li>
-              <li>結果15</li>
-              <li>結果16</li>
-              <li>結果17</li>
-              <li>結果18</li>
-              <li>結果19</li>
-              <li>結果10</li>
+              {search_keywords.map(_keyword => {
+                return (
+                  <li
+                    key={_keyword}
+                    onClick={() => {
+                      navigate(`/search?query=${encodeURIComponent(_keyword)}`)
+                    }}
+                  >
+                    {_keyword}
+                  </li>
+                )
+              })}
             </ul>
-            <button
-              className='border-1'
-              onClick={() => {
-                if (keyword.trim().length === 0) return
-                navigate(`/search?query=${encodeURIComponent(keyword)}`)
-              }}
-            >
+            <button data-testid='menu-search-btn' className='border-1' onClick={handleSearch}>
               搜尋
             </button>
             <button className='border-1'>好手氣</button>
@@ -72,13 +82,7 @@ export default function HomePage() {
         )}
       </div>
       <div className='flex gap-2'>
-        <button
-          className='border-1'
-          onClick={() => {
-            if (keyword.trim().length === 0) return
-            navigate(`/search?query=${encodeURIComponent(keyword)}`)
-          }}
-        >
+        <button data-testid='search-btn' className='border-1' onClick={handleSearch}>
           搜尋
         </button>
         <button className='border-1'>好手氣</button>
