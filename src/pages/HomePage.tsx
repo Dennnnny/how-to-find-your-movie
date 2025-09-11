@@ -1,6 +1,6 @@
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useOutsideClick } from '@/hooks/useOutsideClick'
-import { useRef, useState } from 'react'
+import { useRef, useState, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router'
 
 export default function HomePage() {
@@ -19,33 +19,50 @@ export default function HomePage() {
   const handleSearch = () => {
     if (keyword.trim().length === 0) return
     const prevKeywords = search_keywords ?? []
-    setValue([...new Set([...prevKeywords, keyword])])
+    setValue([...new Set([keyword, ...prevKeywords])])
     navigate(`/search?query=${encodeURIComponent(keyword)}`)
   }
 
+  const handleDeleteKeywordHistory = (keyword: string) => {
+    const prevKeywords = search_keywords ?? []
+    const deletedKeywords = [...prevKeywords].filter(key => key !== keyword)
+    setValue(deletedKeywords)
+  }
+
+  const handleDelete = (e: MouseEvent, keyword: string) => {
+    e.stopPropagation()
+    handleDeleteKeywordHistory(keyword)
+  }
+
   return (
-    <div className='border border-red-600 h-full flex flex-col items-center pt-20 md:pt-0 md:justify-center gap-4 '>
-      <div>How to find your Movie</div>
+    <div className='h-full flex flex-col items-center justify-center md:pt-0 gap-4 p-4 font-sans transition-colors duration-300 '>
+      <h1 className='text-xl font-medium text-center'>How to find your Movie</h1>
       <div className='relative' ref={inputRef}>
-        <input
-          data-testid='search-input'
-          className='border '
-          value={keyword}
-          onChange={e => {
-            setKeyword(e.target.value)
-          }}
-          onFocus={() => {
-            setSearchOpen(true)
-          }}
-        />
+        <div
+          className={`flex gap-4 md:w-xl px-4 py-3  ${searchOpen ? 'rounded-tl-[1.5rem] rounded-tr-[1.5rem] rounded-bl-none rounded-br-none' : 'rounded-full'}  bg-white dark:bg-[#4d5156]`}
+        >
+          <span>&#128269;</span>
+          <input
+            data-testid='search-input'
+            className='outline-none w-full'
+            value={keyword}
+            onChange={e => {
+              setKeyword(e.target.value)
+            }}
+            onFocus={() => {
+              setSearchOpen(true)
+            }}
+          />
+        </div>
+
         {searchOpen && search_keywords && search_keywords.length > 0 && (
           <div
             data-testid='search-menu'
-            className='fixed left-0 top-0 bottom-0 md:absolute md:top-auto md:bottom-auto z-10 md:max-h-[40dvh] w-full bg-amber-100'
+            className=' border-t-1 fixed left-0 top-0 bottom-0 md:absolute md:top-auto md:bottom-auto z-10 md:max-h-[45vh] w-full  bg-white dark:bg-[#4d5156] md:rounded-bl-[1.5rem] md:rounded-br-[1.5rem] '
           >
-            <div className='md:hidden flex items-center gap-2 border-b-1 mx-2'>
+            <div className='md:hidden flex items-center gap-2 border-b border-google-light-border dark:border-google-dark-border mx-2 py-2'>
               <span
-                className=''
+                className='cursor-pointer text-google-light-text dark:text-google-dark-text'
                 onClick={() => {
                   setSearchOpen(false)
                 }}
@@ -57,35 +74,63 @@ export default function HomePage() {
                 onChange={e => {
                   setKeyword(e.target.value)
                 }}
-                className=' py-2 flex-grow outline-0'
+                className='py-2 flex-grow outline-none bg-transparent text-google-light-text dark:text-google-dark-text'
               />
             </div>
-            <ul className=''>
-              {search_keywords.map(_keyword => {
+            <ul className='flex flex-col gap-1 py-2  overflow-y-auto '>
+              {search_keywords.map((_keyword, index) => {
                 return (
-                  <li
-                    key={_keyword}
-                    onClick={() => {
-                      navigate(`/search?query=${encodeURIComponent(_keyword)}`)
-                    }}
-                  >
-                    {_keyword}
-                  </li>
+                  index <= 7 && (
+                    <li
+                      className='flex items-center justify-between px-4 rounded-md  dark:hover:bg-[#444746] cursor-pointer'
+                      key={_keyword}
+                      onClick={() => {
+                        navigate(`/search?query=${encodeURIComponent(_keyword)}`)
+                      }}
+                    >
+                      <div className='flex items-center'>
+                        <span className='inline-block'>&#128269;</span>
+                        <div className='px-4 py-2  cursor-pointer transition-colors'>
+                          {_keyword}
+                        </div>
+                      </div>
+                      <div
+                        className='text-sm text-gray-400'
+                        onClick={e => handleDelete(e, _keyword)}
+                      >
+                        刪除
+                      </div>
+                    </li>
+                  )
                 )
               })}
             </ul>
-            <button data-testid='menu-search-btn' className='border-1' onClick={handleSearch}>
-              搜尋
-            </button>
-            <button className='border-1'>好手氣</button>
+            <div className='flex justify-center mb-4 gap-4'>
+              <button
+                data-testid='menu-search-btn'
+                className=' px-4 py-2 cursor-pointer dark:bg-[#3c4043] hover:outline hover:dark:outline-gray-400 rounded-md   '
+                onClick={handleSearch}
+              >
+                搜尋
+              </button>
+              <button className='px-4 py-2 cursor-pointer dark:bg-[#3c4043] hover:outline hover:dark:outline-gray-400 rounded-md  '>
+                好手氣
+              </button>
+            </div>
           </div>
         )}
       </div>
-      <div className='flex gap-2'>
-        <button data-testid='search-btn' className='border-1' onClick={handleSearch}>
+      <div className='flex gap-4'>
+        <button
+          data-testid='search-btn'
+          className=' px-4 py-2 cursor-pointer dark:bg-[#3c4043] hover:outline hover:dark:outline-gray-400 rounded-md   '
+          onClick={handleSearch}
+        >
           搜尋
         </button>
-        <button className='border-1'>好手氣</button>
+        <button className='px-4 py-2 cursor-pointer dark:bg-[#3c4043] hover:outline hover:dark:outline-gray-400 rounded-md  '>
+          好手氣
+        </button>
       </div>
     </div>
   )

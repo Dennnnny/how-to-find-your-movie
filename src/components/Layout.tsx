@@ -3,14 +3,16 @@ import { Link, Outlet } from 'react-router'
 export default function Layout() {
   return (
     <div className='grid min-h-screen grid-rows-[auto_1fr_auto]'>
-      <header className='flex p-4 border border-red-500 justify-between'>
+      <header className='flex justify-between p-4 bg-[#fff] dark:bg-[#171717] text-[#202124] dark:text-[#e8e8e8]'>
         <Link to='/'>Logo</Link>
-        <div>People</div>
+        <div>👤</div>
       </header>
-      <main className='overflow-y-auto'>
+      <main className='bg-[#fff] dark:bg-[#202124] text-[#202124] dark:text-[#e8e8e8]'>
         <Outlet />
       </main>
-      <footer>Footer</footer>
+      <footer className='p-4 bg-[#fff] dark:bg-[#171717] text-[#202124] dark:text-[#e8e8e8]'>
+        Footer
+      </footer>
     </div>
   )
 }
