@@ -15,13 +15,20 @@ import { useCallback } from 'react'
 import type { FavoriteMovie } from '@/types'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 
-const DraggableMovie = ({ movie, index }: { movie: FavoriteMovie; index: number }) => {
+const DraggableMovie = ({
+  movie,
+  index,
+  onDelete,
+}: {
+  movie: FavoriteMovie
+  index: number
+  onDelete: (id: string) => void
+}) => {
   const navigate = useNavigate()
-  const { getValue: favoriteMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
 
   const { setNodeRef: droppableRef, isOver } = useDroppable({
     id: movie.id,
-    data: { index }, // 儲存索引以便排序
+    data: { index },
   })
 
   const {
@@ -35,7 +42,7 @@ const DraggableMovie = ({ movie, index }: { movie: FavoriteMovie; index: number 
 
   const style = {
     transform: CSS.Translate.toString(transform),
-    opacity: isOver ? 0.7 : 1,
+    opacity: isOver ? 0.3 : 1,
     transition: transform ? 'none' : 'opacity 0.2s',
   }
 
@@ -46,25 +53,24 @@ const DraggableMovie = ({ movie, index }: { movie: FavoriteMovie; index: number 
         draggableRef(node)
       }}
       style={style}
-      className='flex gap-2 items-center p-2'
+      className='flex items-center gap-4 p-4 bg-gray-300/50 dark:bg-gray-700/50 backdrop-blur-xl rounded-lg shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer'
       onClick={() => navigate(`/movie/${movie.id}`)}
       data-testid={`${movie.id}`}
     >
       <span className='cursor-grab select-none' {...listeners} {...attributes}>
         :::
       </span>
-      <p>{movie.title}</p>
-      <span
+      <p className='flex-1 text-lg dark:text-gray-400'>{movie.title}</p>
+      <button
         data-testid={`delete-button-${movie.id}`}
-        className='border-1 p-1'
+        className='px-3 py-1 text-red-500  rounded-md hover:bg-red-200 transition-colors duration-150 cursor-pointer'
         onClick={e => {
           e.stopPropagation()
-          const deletedMovie = favoriteMovies?.filter(prev => prev.id !== movie.id) ?? []
-          setValue(deletedMovie)
+          onDelete(movie.id)
         }}
       >
         刪除
-      </span>
+      </button>
     </li>
   )
 }
@@ -94,30 +100,39 @@ export default function FavoritePage() {
     [favoriteMovies, setValue]
   )
 
+  const handleDelete = useCallback(
+    (id: string) => {
+      const updatedMovies = favoriteMovies?.filter(movie => movie.id !== id) ?? []
+      setValue(updatedMovies)
+    },
+    [favoriteMovies, setValue]
+  )
+
   return (
-    <>
+    <div className='max-w-4xl mx-auto p-6 max-h-full'>
       {favoriteMovies?.length === 0 ? (
-        <>
-          <p data-testid='empty-message'>還沒有收藏任何電影</p>
-          <span data-testid='go-find-button' className='border-1 p-1' onClick={() => navigate('/')}>
-            馬上去找找
-          </span>
-        </>
-      ) : (
-        <ul>
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={handleDragEnd}
+        <div className='flex flex-col items-center justify-center h-[50vh] text-center gap-4'>
+          <p data-testid='empty-message' className='text-2xl text-gray-600'>
+            還沒有收藏任何電影
+          </p>
+          <button
+            data-testid='go-find-button'
+            className='px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-150'
+            onClick={() => navigate('/')}
           >
-            <ul>
-              {favoriteMovies?.map((movie, index) => (
-                <DraggableMovie key={movie.id} movie={movie} index={index} />
-              ))}
-            </ul>
-          </DndContext>
-        </ul>
+            馬上去找找
+          </button>
+        </div>
+      ) : (
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <h1 className='font-bold mb-4'>收藏清單</h1>
+          <ul className='flex flex-col gap-3 p-4 max-h-[75dvh] md:max-h-[80dvh] overflow-y-auto bg-gray-200/20 dark:bg-gray-900/20 rounded-lg shadow-xl'>
+            {favoriteMovies?.map((movie, index) => (
+              <DraggableMovie key={movie.id} movie={movie} index={index} onDelete={handleDelete} />
+            ))}
+          </ul>
+        </DndContext>
       )}
-    </>
+    </div>
   )
 }
