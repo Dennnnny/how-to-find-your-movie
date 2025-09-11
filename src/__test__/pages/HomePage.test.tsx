@@ -149,7 +149,7 @@ describe('HomePage', () => {
       expect(mockNavigate).toHaveBeenCalledWith(`/search?query=${encodeURIComponent(keyword)}`)
     })
 
-    it('空的 keyword 也應該能正確導航', () => {
+    it('空的 keyword 不應該能點擊搜尋', () => {
       render(<HomePage />, { wrapper: RouterWrapper })
 
       const searchButtons = screen.getAllByText('搜尋')
@@ -157,7 +157,7 @@ describe('HomePage', () => {
 
       fireEvent.click(mainSearchButton!)
 
-      expect(mockNavigate).toHaveBeenCalledWith('/search?query=')
+      expect(mockNavigate).toHaveBeenCalledTimes(0)
     })
   })
 })

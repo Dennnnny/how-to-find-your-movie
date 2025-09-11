@@ -61,6 +61,7 @@ export default function HomePage() {
             <button
               className='border-1'
               onClick={() => {
+                if (keyword.trim().length === 0) return
                 navigate(`/search?query=${encodeURIComponent(keyword)}`)
               }}
             >
@@ -74,6 +75,7 @@ export default function HomePage() {
         <button
           className='border-1'
           onClick={() => {
+            if (keyword.trim().length === 0) return
             navigate(`/search?query=${encodeURIComponent(keyword)}`)
           }}
         >
