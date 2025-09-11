@@ -74,22 +74,6 @@ describe('SearchPage', () => {
   })
 
   describe('基本渲染和 URL 參數處理', () => {
-    it('應該正確顯示搜尋查詢參數', () => {
-      mocks.mockSearchParamsGet.mockReturnValue('batman')
-
-      render(<SearchPage />, { wrapper: RouterWrapper })
-
-      expect(screen.getByText('Search results for: batman')).toBeInTheDocument()
-    })
-
-    it('當沒有 query 參數時應該顯示 null', () => {
-      mocks.mockSearchParamsGet.mockReturnValue(null)
-
-      render(<SearchPage />, { wrapper: RouterWrapper })
-
-      expect(screen.getByText('Search results for:')).toBeInTheDocument()
-    })
-
     it('應該正確呼叫 useMovies hook 並傳入 query 參數', () => {
       mocks.mockSearchParamsGet.mockReturnValue('spiderman')
 
@@ -130,7 +114,7 @@ describe('SearchPage', () => {
 
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      expect(screen.getByText('No results found')).toBeInTheDocument()
+      expect(screen.getByText('沒有找到相關電影')).toBeInTheDocument()
     })
 
     it('當正在載入時，不應該顯示空結果訊息', () => {
@@ -146,7 +130,7 @@ describe('SearchPage', () => {
 
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      expect(screen.queryByText('No results found')).not.toBeInTheDocument()
+      expect(screen.queryByText('沒有找到相關電影')).not.toBeInTheDocument()
     })
 
     it('當 isLoadingMore 為 true 時，應該顯示載入更多訊息', () => {
@@ -162,7 +146,7 @@ describe('SearchPage', () => {
 
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      expect(screen.getByText('Loading more...')).toBeInTheDocument()
+      expect(screen.getByText('載入更多中...')).toBeInTheDocument()
     })
 
     it('當沒有更多結果且有電影時，應該顯示結束訊息', () => {
@@ -178,7 +162,7 @@ describe('SearchPage', () => {
 
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      expect(screen.getByText('No more results to load')).toBeInTheDocument()
+      expect(screen.getByText('已經到底了')).toBeInTheDocument()
     })
   })
 
@@ -209,7 +193,7 @@ describe('SearchPage', () => {
 
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      const favoriteButtons = screen.getAllByText('收藏')
+      const favoriteButtons = screen.getAllByTestId('collect-movie')
       fireEvent.click(favoriteButtons[0])
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([{ id: '1', title: 'Test Movie 1' }])
@@ -221,7 +205,7 @@ describe('SearchPage', () => {
 
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      const favoriteButtons = screen.getAllByText('收藏')
+      const favoriteButtons = screen.getAllByTestId('collect-movie')
       fireEvent.click(favoriteButtons[1])
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([
@@ -233,7 +217,7 @@ describe('SearchPage', () => {
     it('點擊收藏按鈕不應該觸發電影項目的點擊事件', () => {
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      const favoriteButtons = screen.getAllByText('收藏')
+      const favoriteButtons = screen.getAllByTestId('collect-movie')
       fireEvent.click(favoriteButtons[0])
 
       // 應該沒有導航
@@ -246,7 +230,7 @@ describe('SearchPage', () => {
       mocks.mockGetValue = null
       render(<SearchPage />, { wrapper: RouterWrapper })
 
-      const favoriteButtons = screen.getAllByText('收藏')
+      const favoriteButtons = screen.getAllByTestId('collect-movie')
       fireEvent.click(favoriteButtons[0])
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([{ id: '1', title: 'Test Movie 1' }])
