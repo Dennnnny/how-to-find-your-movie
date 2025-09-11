@@ -9,6 +9,7 @@ export default function SearchPage() {
   const [searchParams] = useSearchParams()
   const query = searchParams.get('query')
   const { movies, isLoading, isLoadingMore, hasMore, loadMore, error } = useMovies(query)
+  const { getValue: favoriteMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
 
   const observerRef = useRef<HTMLDivElement | null>(null)
   const lastLoadTime = useRef(0)
@@ -72,7 +73,12 @@ export default function SearchPage() {
     <div className='container mx-auto px-8 md:px-4 py-6'>
       <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-4 md:gap-6 lg:gap-6 xl:gap-8'>
         {movies.map(movie => (
-          <MovieCard key={movie.id} movie={movie} />
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            favoriteMovies={favoriteMovies}
+            onCollect={setValue}
+          />
         ))}
       </div>
 
@@ -113,16 +119,25 @@ export default function SearchPage() {
   )
 }
 
-const MovieCard = ({ movie }: { movie: TmdbMovie }) => {
+const MovieCard = ({
+  movie,
+  favoriteMovies,
+  onCollect,
+}: {
+  movie: TmdbMovie
+  favoriteMovies?: FavoriteMovie[]
+  onCollect: (
+    value: FavoriteMovie[] | ((val: FavoriteMovie[] | undefined) => FavoriteMovie[])
+  ) => void
+}) => {
   const navigate = useNavigate()
-  const { getValue: collectedMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
   const poster = movie.poster_path
     ? `${TMDB_IMG_URL_BASE}${movie.poster_path}`
     : movie.backdrop_path
       ? `${TMDB_IMG_URL_BASE}${movie.backdrop_path}`
       : 'https://picsum.photos/id/1035/200/300'
 
-  const isCollected = collectedMovies?.some(_movie => _movie.id === `${movie.id}`)
+  const isCollected = favoriteMovies?.some(_movie => _movie.id === `${movie.id}`)
 
   return (
     <div
@@ -148,11 +163,11 @@ const MovieCard = ({ movie }: { movie: TmdbMovie }) => {
           onClick={e => {
             e.stopPropagation()
             if (isCollected) {
-              const deletedMovie = collectedMovies?.filter(prev => prev.id !== `${movie.id}`) ?? []
-              setValue(deletedMovie)
+              const deletedMovie = favoriteMovies?.filter(prev => prev.id !== `${movie.id}`) ?? []
+              onCollect(deletedMovie)
             } else {
-              const prevMovie = collectedMovies ?? []
-              setValue([...prevMovie, { id: `${movie.id}`, title: movie.title }])
+              const prevMovie = favoriteMovies ?? []
+              onCollect([...prevMovie, { id: `${movie.id}`, title: movie.title }])
             }
           }}
         >
