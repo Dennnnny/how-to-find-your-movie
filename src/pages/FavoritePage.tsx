@@ -48,12 +48,14 @@ const DraggableMovie = ({ movie, index }: { movie: FavoriteMovie; index: number 
       style={style}
       className='flex gap-2 items-center p-2'
       onClick={() => navigate(`/movie/${movie.id}`)}
+      data-testId={`${movie.id}`}
     >
       <span className='cursor-grab select-none' {...listeners} {...attributes}>
         :::
       </span>
       <p>{movie.title}</p>
       <span
+        data-testId={`delete-button-${movie.id}`}
         className='border-1 p-1'
         onClick={e => {
           e.stopPropagation()
@@ -96,8 +98,8 @@ export default function FavoritePage() {
     <>
       {favoriteMovies?.length === 0 ? (
         <>
-          <p>還沒有收藏任何電影</p>
-          <span className='border-1 p-1' onClick={() => navigate('/')}>
+          <p data-testId='empty-message'>還沒有收藏任何電影</p>
+          <span data-testId='go-find-button' className='border-1 p-1' onClick={() => navigate('/')}>
             馬上去找找
           </span>
         </>
