@@ -80,4 +80,20 @@ export type TmdbMovieDetail = {
 export type FavoriteMovie = {
   id: string
   title: string
+  thumbnail: string
+}
+
+//
+
+export type Particle = {
+  x: number
+  y: number
+  w: number
+  h: number
+  color: string
+  angle: number
+  speed: number
+  rotation: number
+  rotationSpeed: number
+  alpha: number
 }
