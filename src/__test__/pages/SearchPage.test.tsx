@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import SearchPage from '@/pages/SearchPage'
 import type { FavoriteMovie } from '@/types'
+import { TMDB_IMG_URL_BASE } from '@/utils'
 
 // 使用 vi.hoisted 確保 mock 函數在 hoisting 之前就被創建
 const mocks = vi.hoisted(() => ({
@@ -47,8 +48,8 @@ global.IntersectionObserver = mockIntersectionObserver
 
 // Test data
 const mockMovies = [
-  { id: 1, original_title: 'Test Movie 1', title: 'Test Movie 1' },
-  { id: 2, original_title: 'Test Movie 2', title: 'Test Movie 2' },
+  { id: 1, original_title: 'Test Movie 1', title: 'Test Movie 1', poster_path: '/Movie1 Poster' },
+  { id: 2, original_title: 'Test Movie 2', title: 'Test Movie 2', poster_path: '/Movie2 Poster' },
 ]
 
 // Router wrapper
@@ -196,11 +197,15 @@ describe('SearchPage', () => {
       const favoriteButtons = screen.getAllByTestId('collect-movie')
       fireEvent.click(favoriteButtons[0])
 
-      expect(mocks.mockSetValue).toHaveBeenCalledWith([{ id: '1', title: 'Test Movie 1' }])
+      expect(mocks.mockSetValue).toHaveBeenCalledWith([
+        { id: '1', title: 'Test Movie 1', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+      ])
     })
 
     it('收藏按鈕應該添加到現有的收藏清單中', () => {
-      const existingFavorites: FavoriteMovie[] = [{ id: '999', title: 'Existing Movie' }]
+      const existingFavorites: FavoriteMovie[] = [
+        { id: '999', title: 'Existing Movie', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+      ]
       mocks.mockGetValue = existingFavorites
 
       render(<SearchPage />, { wrapper: RouterWrapper })
@@ -209,8 +214,8 @@ describe('SearchPage', () => {
       fireEvent.click(favoriteButtons[1])
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([
-        { id: '999', title: 'Existing Movie' },
-        { id: '2', title: 'Test Movie 2' },
+        { id: '999', title: 'Existing Movie', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+        { id: '2', title: 'Test Movie 2', thumbnail: `${TMDB_IMG_URL_BASE}/Movie2 Poster` },
       ])
     })
 
@@ -233,7 +238,9 @@ describe('SearchPage', () => {
       const favoriteButtons = screen.getAllByTestId('collect-movie')
       fireEvent.click(favoriteButtons[0])
 
-      expect(mocks.mockSetValue).toHaveBeenCalledWith([{ id: '1', title: 'Test Movie 1' }])
+      expect(mocks.mockSetValue).toHaveBeenCalledWith([
+        { id: '1', title: 'Test Movie 1', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+      ])
     })
   })
 })

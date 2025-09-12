@@ -167,7 +167,10 @@ const MovieCard = ({
               onCollect(deletedMovie)
             } else {
               const prevMovie = favoriteMovies ?? []
-              onCollect([...prevMovie, { id: `${movie.id}`, title: movie.title }])
+              onCollect([
+                ...prevMovie,
+                { id: `${movie.id}`, title: movie.title, thumbnail: poster },
+              ])
             }
           }}
         >

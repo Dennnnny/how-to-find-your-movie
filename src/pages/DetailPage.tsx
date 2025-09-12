@@ -18,7 +18,13 @@ export default function DetailPage() {
     if (!isAlreadyFavorited) {
       setValue([
         ...prevMovies,
-        { id: `${movieDetail?.id}`, title: movieDetail?.title || '標題缺失' },
+        {
+          id: `${movieDetail?.id}`,
+          title: movieDetail?.title || '標題缺失',
+          thumbnail: movieDetail?.poster_path
+            ? `${TMDB_IMG_URL_BASE}${movieDetail?.poster_path}`
+            : 'https://picsum.photos/id/1035/200/300',
+        },
       ])
     }
   }

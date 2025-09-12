@@ -5,6 +5,7 @@ import { setupServer } from 'msw/node'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import DetailPage from '@/pages/DetailPage'
+import { TMDB_IMG_URL_BASE } from '@/utils'
 
 const mocks = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
@@ -43,6 +44,7 @@ const server = setupServer(
       title: 'Test Movie',
       backdrop_path: '/path.jpg',
       imdb_id: 'tt123',
+      poster_path: '/Movie1 Poster',
     })
   })
 )
@@ -178,6 +180,7 @@ describe('DetailPage', () => {
         title: 'Test Movie',
         backdrop_path: '/path.jpg',
         imdb_id: 'tt123',
+        poster_path: '/Movie1 Poster',
       },
       isLoading: false,
       error: null,
@@ -192,6 +195,8 @@ describe('DetailPage', () => {
     await userEvent.click(screen.getByTestId('favorite-button'))
 
     // 斷言 setValue 被呼叫並傳入正確的電影資料
-    expect(mocks.mockSetValue).toHaveBeenCalledWith([{ id: '1', title: 'Test Movie' }])
+    expect(mocks.mockSetValue).toHaveBeenCalledWith([
+      { id: '1', title: 'Test Movie', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+    ])
   })
 })

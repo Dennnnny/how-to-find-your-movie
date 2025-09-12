@@ -65,9 +65,9 @@ vi.mock('@dnd-kit/core', () => ({
 
 // 模擬電影資料
 const mockMovies: FavoriteMovie[] = [
-  { id: '1', title: 'Movie 1' },
-  { id: '2', title: 'Movie 2' },
-  { id: '3', title: 'Movie 3' },
+  { id: '1', title: 'Movie 1', thumbnail: 'https://movie1_poster.jpg' },
+  { id: '2', title: 'Movie 2', thumbnail: 'https://movie2_poster.jpg' },
+  { id: '3', title: 'Movie 3', thumbnail: 'https://movie3_poster.jpg' },
 ]
 
 // Router wrapper
@@ -147,9 +147,9 @@ describe('FavoritePage', () => {
       }
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([
-        { id: '2', title: 'Movie 2' },
-        { id: '1', title: 'Movie 1' },
-        { id: '3', title: 'Movie 3' },
+        { id: '2', title: 'Movie 2', thumbnail: 'https://movie2_poster.jpg' },
+        { id: '1', title: 'Movie 1', thumbnail: 'https://movie1_poster.jpg' },
+        { id: '3', title: 'Movie 3', thumbnail: 'https://movie3_poster.jpg' },
       ])
     })
   })
