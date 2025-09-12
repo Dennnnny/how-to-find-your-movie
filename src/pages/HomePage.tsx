@@ -54,6 +54,11 @@ export default function HomePage() {
             onFocus={() => {
               setSearchOpen(true)
             }}
+            onKeyDown={e => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                handleSearch()
+              }
+            }}
           />
         </div>
 
@@ -75,6 +80,11 @@ export default function HomePage() {
                 value={keyword}
                 onChange={e => {
                   setKeyword(e.target.value)
+                }}
+                onKeyDown={e => {
+                  if (e.key === 'Enter') {
+                    handleSearch()
+                  }
                 }}
                 className='py-2 flex-grow outline-none bg-transparent text-google-light-text dark:text-google-dark-text'
               />
