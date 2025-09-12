@@ -125,7 +125,10 @@ export default function HomePage() {
               >
                 搜尋
               </button>
-              <button className='px-4 py-2 cursor-pointer bg-[#f1f1f1] dark:bg-[#3c4043] hover:outline-2 hover:outline-gray-300 hover:dark:outline-gray-400 rounded-md'>
+              <button
+                className='px-4 py-2 cursor-pointer bg-[#f1f1f1] dark:bg-[#3c4043] hover:outline-2 hover:outline-gray-300 hover:dark:outline-gray-400 rounded-md'
+                onClick={() => navigate('/lottery')}
+              >
                 好手氣
               </button>
             </div>
@@ -140,7 +143,10 @@ export default function HomePage() {
         >
           搜尋
         </button>
-        <button className='px-4 py-2 cursor-pointer bg-[#f1f1f1] dark:bg-[#3c4043] hover:outline-2 hover:outline-gray-300 hover:dark:outline-gray-400 rounded-md'>
+        <button
+          className='px-4 py-2 cursor-pointer bg-[#f1f1f1] dark:bg-[#3c4043] hover:outline-2 hover:outline-gray-300 hover:dark:outline-gray-400 rounded-md'
+          onClick={() => navigate('/lottery')}
+        >
           好手氣
         </button>
       </div>
