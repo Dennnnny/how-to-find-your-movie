@@ -126,7 +126,7 @@ export default function FavoritePage() {
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
           <h1 className='font-bold mb-4'>收藏清單</h1>
-          <ul className='flex flex-col gap-3 p-4 max-h-[75dvh] md:max-h-[80dvh] overflow-y-auto bg-gray-200/20 dark:bg-gray-900/20 rounded-lg shadow-xl'>
+          <ul className='flex flex-col gap-3 p-4 max-h-[75dvh] overflow-y-auto bg-gray-200/20 dark:bg-gray-900/20 rounded-lg shadow-xl'>
             {favoriteMovies?.map((movie, index) => (
               <DraggableMovie key={movie.id} movie={movie} index={index} onDelete={handleDelete} />
             ))}
