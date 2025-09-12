@@ -201,11 +201,11 @@ export default function Layout() {
                   </li>
                   <li>
                     <Link
-                      to='/settings'
+                      to='/lottery'
                       className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700'
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      設定
+                      今天看什麼？
                     </Link>
                   </li>
                 </ul>
@@ -234,11 +234,11 @@ export default function Layout() {
                   </li>
                   <li>
                     <Link
-                      to='/settings'
+                      to='/lottery'
                       className='block hover:text-gray-600 dark:hover:text-gray-300'
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      設定
+                      今天看什麼？
                     </Link>
                   </li>
                 </ul>
