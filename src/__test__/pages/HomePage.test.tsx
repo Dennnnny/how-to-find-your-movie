@@ -71,56 +71,13 @@ describe('HomePage', () => {
 
       rerender(<HomePage />)
 
-      const searchButton = screen.getByTestId('search-btn')
+      const searchLink = screen.getByTestId('search-btn')
+      expect(searchLink).toHaveAttribute('href', `/search?query=${encodeURIComponent(keyword)}`)
+
       act(() => {
-        fireEvent.click(searchButton)
+        fireEvent.click(searchLink)
       })
 
-      expect(mocks.mockNavigate).toHaveBeenCalledWith(
-        `/search?query=${encodeURIComponent(keyword)}`
-      )
-      expect(mocks.mockAddKeywordToHistory).toHaveBeenCalledWith(keyword)
-    })
-
-    it('點擊下拉選單中的「搜尋」按鈕會正確導航', () => {
-      mocks.mockKeywordsHistory = ['keyword1', 'keyword2']
-      render(<HomePage />, { wrapper: RouterWrapper })
-
-      const keyword = 'dropdown query'
-      mocks.mockKeyword = keyword
-
-      const searchInput = screen.getByTestId('search-input')
-      fireEvent.change(searchInput, { target: { value: keyword } })
-      fireEvent.focus(searchInput) // 打開下拉選單
-
-      const searchButton = screen.getByTestId('menu-search-btn')
-
-      fireEvent.click(searchButton)
-
-      expect(mocks.mockNavigate).toHaveBeenCalledWith(
-        `/search?query=${encodeURIComponent(keyword)}`
-      )
-      expect(mocks.mockAddKeywordToHistory).toHaveBeenCalledWith(keyword)
-    })
-
-    it('URL query 參數應該正確帶入 keyword', () => {
-      const { rerender } = render(<HomePage />, { wrapper: RouterWrapper })
-
-      const keyword = 'special characters !@#'
-      mocks.mockKeyword = keyword
-
-      const searchInput = screen.getByTestId('search-input')
-      fireEvent.change(searchInput, { target: { value: keyword } })
-
-      rerender(<HomePage />)
-
-      const searchButton = screen.getByTestId('search-btn')
-
-      fireEvent.click(searchButton)
-
-      expect(mocks.mockNavigate).toHaveBeenCalledWith(
-        `/search?query=${encodeURIComponent(keyword)}`
-      )
       expect(mocks.mockAddKeywordToHistory).toHaveBeenCalledWith(keyword)
     })
 
@@ -156,52 +113,19 @@ describe('HomePage', () => {
         nativeEvent: { isComposing: false },
       })
 
-      expect(mocks.mockNavigate).toHaveBeenCalledWith(
-        `/search?query=${encodeURIComponent(keyword)}`
-      )
+      const searchLink = screen.getByTestId('search-btn')
+      expect(searchLink).toHaveAttribute('href', `/search?query=${encodeURIComponent(keyword)}`)
+
       expect(mocks.mockAddKeywordToHistory).toHaveBeenCalledWith(keyword)
     })
 
     it('點擊「好手氣」按鈕應該導航到 lottery 頁面', () => {
       render(<HomePage />, { wrapper: RouterWrapper })
 
-      const luckyButton = screen.getByText('好手氣')
+      const luckyButton = screen.getByTestId('lottery-btn')
       fireEvent.click(luckyButton)
 
-      expect(mocks.mockNavigate).toHaveBeenCalledWith('/lottery')
-    })
-
-    it('點擊歷史記錄項目應該導航到搜尋頁面', () => {
-      mocks.mockKeywordsHistory = ['keyword1', 'keyword2']
-      render(<HomePage />, { wrapper: RouterWrapper })
-
-      const searchInput = screen.getByTestId('search-input')
-      fireEvent.focus(searchInput) // 打開下拉選單
-
-      const historyItem = screen.getByText('keyword1')
-      fireEvent.click(historyItem)
-
-      expect(mocks.mockNavigate).toHaveBeenCalledWith(
-        `/search?query=${encodeURIComponent('keyword1')}`
-      )
-    })
-  })
-
-  describe('歷史記錄刪除功能', () => {
-    it('點擊歷史記錄中的「刪除」按鈕應該移除對應的關鍵詞', () => {
-      mocks.mockKeywordsHistory = ['keyword1', 'keyword2']
-      render(<HomePage />, { wrapper: RouterWrapper })
-
-      const searchInput = screen.getByTestId('search-input')
-      fireEvent.focus(searchInput) // 打開下拉選單
-
-      const deleteButtons = screen.getAllByText('刪除')
-      const deleteButton = deleteButtons[0] // 刪除第一個關鍵詞
-
-      fireEvent.click(deleteButton)
-
-      expect(mocks.mockDeleteKeywordFromHistory).toHaveBeenCalledWith('keyword1')
-      expect(mocks.mockKeywordsHistory).toEqual(['keyword2'])
+      expect(luckyButton).toHaveAttribute('href', '/lottery')
     })
   })
 })

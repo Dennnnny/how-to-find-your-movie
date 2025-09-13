@@ -2,6 +2,7 @@ import { useOutsideClick } from '@/hooks/useOutsideClick'
 import { useKeywordStore } from '@/stores/keywordStore'
 import { useRef, useState, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router'
+import LinkButton from './LinkButton'
 
 export default function SearchInput() {
   const { keyword, setKeyword, keywordsHistory, addKeywordToHistory, deleteKeywordFromHistory } =
@@ -49,7 +50,6 @@ export default function SearchInput() {
             setSearchOpen(true)
           }}
           onKeyDown={e => {
-            console.log(e.key === 'Enter' && !e.nativeEvent.isComposing)
             if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
               handleSearch()
             }
@@ -112,19 +112,19 @@ export default function SearchInput() {
             })}
           </ul>
           <div className='flex justify-center mb-4 gap-4'>
-            <button
+            <LinkButton
               data-testid='menu-search-btn'
-              className=' px-4 py-2 cursor-pointer bg-[#f1f1f1] dark:bg-[#3c4043] hover:outline-2 hover:outline-gray-300 hover:dark:outline-gray-400 rounded-md'
-              onClick={handleSearch}
+              to={`/search?query=${encodeURIComponent(keyword)}`}
+              onClick={() => {
+                addKeywordToHistory(keyword)
+              }}
+              disabled={keyword.trim().length === 0}
             >
               搜尋
-            </button>
-            <button
-              className='px-4 py-2 cursor-pointer bg-[#f1f1f1] dark:bg-[#3c4043] hover:outline-2 hover:outline-gray-300 hover:dark:outline-gray-400 rounded-md'
-              onClick={() => navigate('/lottery')}
-            >
+            </LinkButton>
+            <LinkButton data-testid='menu-lottery-btn' to='/lottery'>
               好手氣
-            </button>
+            </LinkButton>
           </div>
         </div>
       )}
