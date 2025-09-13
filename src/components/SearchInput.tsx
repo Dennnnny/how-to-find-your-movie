@@ -21,6 +21,9 @@ export default function SearchInput() {
   const handleSearch = () => {
     if (keyword.trim().length === 0) return
     addKeywordToHistory(keyword)
+    if (searchOpen) {
+      setSearchOpen(false)
+    }
     navigate(`/search?query=${encodeURIComponent(keyword)}`)
   }
 

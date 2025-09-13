@@ -66,23 +66,9 @@ export default function DetailPage() {
         <button
           data-testid='back-button'
           onClick={() => navigate(-1)}
-          className='mb-6 flex items-center text-blue-400 hover:text-blue-300'
+          className='mb-6 flex items-center text-blue-400 hover:text-blue-300 cursor-pointer'
         >
-          <svg
-            className='w-5 h-5 mr-2'
-            fill='none'
-            stroke='currentColor'
-            viewBox='0 0 24 24'
-            xmlns='http://www.w3.org/2000/svg'
-          >
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d='M15 19l-7-7 7-7'
-            />
-          </svg>
-          返回
+          &larr; 返回
         </button>
 
         <div className='flex flex-col md:flex-row gap-8'>
@@ -160,7 +146,9 @@ export default function DetailPage() {
         </div>
 
         <div className='mt-8'>
-          <h2 className='text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-400'>更多資訊</h2>
+          <h2 className='text-lg font-semibold mb-4 border-b-2 w-fit text-gray-900 dark:text-gray-400'>
+            更多資訊
+          </h2>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 dark:text-gray-400'>
             <div>
               <p className=''>
