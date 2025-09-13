@@ -48,8 +48,18 @@ global.IntersectionObserver = mockIntersectionObserver
 
 // Test data
 const mockMovies = [
-  { id: 1, original_title: 'Test Movie 1', title: 'Test Movie 1', poster_path: '/Movie1 Poster' },
-  { id: 2, original_title: 'Test Movie 2', title: 'Test Movie 2', poster_path: '/Movie2 Poster' },
+  {
+    id: 1,
+    original_title: 'Test Movie 1',
+    title: 'Test Movie 1',
+    poster_path: '/Movie1 Poster',
+  },
+  {
+    id: 2,
+    original_title: 'Test Movie 2',
+    title: 'Test Movie 2',
+    poster_path: '/Movie2 Poster',
+  },
 ]
 
 // Router wrapper
@@ -198,13 +208,21 @@ describe('SearchPage', () => {
       fireEvent.click(favoriteButtons[0])
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([
-        { id: '1', title: 'Test Movie 1', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+        {
+          id: '1',
+          title: 'Test Movie 1',
+          thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster`,
+        },
       ])
     })
 
     it('收藏按鈕應該添加到現有的收藏清單中', () => {
       const existingFavorites: FavoriteMovie[] = [
-        { id: '999', title: 'Existing Movie', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+        {
+          id: '999',
+          title: 'Existing Movie',
+          thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster`,
+        },
       ]
       mocks.mockGetValue = existingFavorites
 
@@ -214,8 +232,16 @@ describe('SearchPage', () => {
       fireEvent.click(favoriteButtons[1])
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([
-        { id: '999', title: 'Existing Movie', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
-        { id: '2', title: 'Test Movie 2', thumbnail: `${TMDB_IMG_URL_BASE}/Movie2 Poster` },
+        {
+          id: '999',
+          title: 'Existing Movie',
+          thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster`,
+        },
+        {
+          id: '2',
+          title: 'Test Movie 2',
+          thumbnail: `${TMDB_IMG_URL_BASE}/Movie2 Poster`,
+        },
       ])
     })
 
@@ -239,7 +265,11 @@ describe('SearchPage', () => {
       fireEvent.click(favoriteButtons[0])
 
       expect(mocks.mockSetValue).toHaveBeenCalledWith([
-        { id: '1', title: 'Test Movie 1', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+        {
+          id: '1',
+          title: 'Test Movie 1',
+          thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster`,
+        },
       ])
     })
   })

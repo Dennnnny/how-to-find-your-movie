@@ -196,7 +196,11 @@ describe('DetailPage', () => {
 
     // 斷言 setValue 被呼叫並傳入正確的電影資料
     expect(mocks.mockSetValue).toHaveBeenCalledWith([
-      { id: '1', title: 'Test Movie', thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster` },
+      {
+        id: '1',
+        title: 'Test Movie',
+        thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster`,
+      },
     ])
   })
 })

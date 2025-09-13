@@ -32,7 +32,9 @@ export const useKeywordStore = create<KeywordState>()(
         }),
       deleteKeywordFromHistory: (keyword: string) =>
         set(state => {
-          return { keywordsHistory: state.keywordsHistory.filter(_keyword => _keyword !== keyword) }
+          return {
+            keywordsHistory: state.keywordsHistory.filter(_keyword => _keyword !== keyword),
+          }
         }),
     }),
     {
