@@ -11,20 +11,23 @@ export default function LotteryPage() {
   const [animationKey, setAnimationKey] = useState(0)
   const [slotItems, setSlotItems] = useState<FavoriteMovie[]>([])
   const { getValue } = useLocalStorage<FavoriteMovie[]>('movies')
-  const prizes = getValue ?? []
+  const collectedMovies = getValue ?? []
+  const isCollectedMoviesExist = collectedMovies.length > 0
+  const isSlotSpinned = slotItems.length > 0
 
   const spin = () => {
     if (spinning) return
     setSpinning(true)
     setResult(null)
 
-    const winner = prizes[Math.floor(Math.random() * prizes.length)]
-    const rollingSize = Math.max(prizes.length, 25)
+    const DEFAULT_ROLLING_SIZES = 20
+    const winner = collectedMovies[Math.floor(Math.random() * collectedMovies.length)]
+    const rollingSize = Math.max(collectedMovies.length, DEFAULT_ROLLING_SIZES)
 
     const rollingItems: FavoriteMovie[] = [
       ...Array(rollingSize)
         .fill(null)
-        .map((_, index) => prizes[index % prizes.length]),
+        .map((_, index) => collectedMovies[index % collectedMovies.length]),
       winner,
     ]
     setSlotItems(rollingItems)
@@ -38,7 +41,7 @@ export default function LotteryPage() {
     }, 4000)
   }
 
-  return prizes.length === 0 ? (
+  return !isCollectedMoviesExist ? (
     <div className='flex flex-col pt-40 items-center gap-4 h-full'>
       <p>還沒有收藏任何電影喔</p>
       <Link
@@ -54,7 +57,7 @@ export default function LotteryPage() {
       <h1 className='text-xl font-bold'>今天要看哪一部？</h1>
 
       <div className='relative w-40 h-60 bg-white dark:bg-black rounded-md border-4 border-neutral-700 overflow-hidden flex items-center justify-center shadow-inner'>
-        {slotItems.length > 0 && (
+        {isSlotSpinned && (
           <motion.div
             key={animationKey}
             initial={{ y: 0 }}
@@ -76,7 +79,7 @@ export default function LotteryPage() {
           </motion.div>
         )}
 
-        {slotItems.length === 0 && (
+        {!isSlotSpinned && (
           <div className='w-32 h-20 flex items-center justify-center text-neutral-400 text-2xl'>
             🎥
           </div>

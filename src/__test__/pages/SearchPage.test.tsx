@@ -5,7 +5,6 @@ import SearchPage from '@/pages/SearchPage'
 import type { FavoriteMovie } from '@/types'
 import { TMDB_IMG_URL_BASE } from '@/utils'
 
-// 使用 vi.hoisted 確保 mock 函數在 hoisting 之前就被創建
 const mocks = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
   mockSearchParamsGet: vi.fn(),
@@ -251,9 +250,8 @@ describe('SearchPage', () => {
       const favoriteButtons = screen.getAllByTestId('collect-movie')
       fireEvent.click(favoriteButtons[0])
 
-      // 應該沒有導航
       expect(mocks.mockNavigate).not.toHaveBeenCalled()
-      // 但應該有收藏
+
       expect(mocks.mockSetValue).toHaveBeenCalled()
     })
 

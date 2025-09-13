@@ -2,7 +2,23 @@ import { render, screen, fireEvent, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import HomePage from '@/pages/HomePage'
-import { mocks } from '../mocks'
+
+const mocks = vi.hoisted(() => ({
+  mockKeyword: '',
+  mockSetKeyword: vi.fn().mockImplementation((newKeyword: string) => {
+    mocks.mockKeyword = newKeyword
+  }),
+  mockKeywordsHistory: [] as string[],
+  mockAddKeywordToHistory: vi.fn().mockImplementation((keyword: string) => {
+    if (keyword && !mocks.mockKeywordsHistory.includes(keyword)) {
+      mocks.mockKeywordsHistory = [keyword, ...mocks.mockKeywordsHistory]
+    }
+  }),
+  mockDeleteKeywordFromHistory: vi.fn().mockImplementation((keyword: string) => {
+    mocks.mockKeywordsHistory = mocks.mockKeywordsHistory.filter(item => item !== keyword)
+  }),
+  mockNavigate: vi.fn(),
+}))
 
 // Mock useNavigate
 vi.mock('react-router', async importOriginal => {
@@ -27,13 +43,12 @@ vi.mock('@/stores/keywordStore', () => ({
 // Mock useOutsideClick
 vi.mock('@/hooks/useOutsideClick', () => ({
   useOutsideClick: vi.fn((_, callback) => {
-    // 模擬點擊外部時觸發 callback
     const mockClickOutside = () => callback()
     return mockClickOutside
   }),
 }))
 
-// Wrapper component for router
+// RouterWrapper
 const RouterWrapper = ({ children }: { children: React.ReactNode }) => (
   <MemoryRouter>{children}</MemoryRouter>
 )
@@ -43,17 +58,6 @@ describe('HomePage', () => {
     vi.clearAllMocks()
     mocks.mockKeyword = ''
     mocks.mockKeywordsHistory = []
-    mocks.mockSetKeyword.mockImplementation((newKeyword: string) => {
-      mocks.mockKeyword = newKeyword // 更新模擬的 keyword
-    })
-    mocks.mockAddKeywordToHistory.mockImplementation((keyword: string) => {
-      if (keyword && !mocks.mockKeywordsHistory.includes(keyword)) {
-        mocks.mockKeywordsHistory = [keyword, ...mocks.mockKeywordsHistory]
-      }
-    })
-    mocks.mockDeleteKeywordFromHistory.mockImplementation((keyword: string) => {
-      mocks.mockKeywordsHistory = mocks.mockKeywordsHistory.filter(item => item !== keyword)
-    })
   })
 
   describe('導航功能', () => {

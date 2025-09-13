@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import type { FavoriteMovie, TmdbMovie } from '@/types'
 import { useMovies } from '@/hooks/useMovies'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
-import { TMDB_IMG_URL_BASE } from '@/utils'
+import { getMoviePoster } from '@/utils'
 import Loading from '@/components/Loading'
 
 export default function SearchPage() {
@@ -15,6 +15,7 @@ export default function SearchPage() {
   const observerRef = useRef<HTMLDivElement | null>(null)
   const lastLoadTime = useRef(0)
   const THROTTLE_DELAY = 500
+  const isMoviesExist = movies.length > 0
 
   const throttledLoadMore = useCallback(() => {
     const now = Date.now()
@@ -69,7 +70,7 @@ export default function SearchPage() {
         ))}
       </div>
 
-      {movies.length === 0 && !isLoading && (
+      {!isMoviesExist && !isLoading && (
         <div className='mt-8 mb-4 text-center'>
           <div className='inline-flex items-center space-x-2 text-gray-500 bg-gray-100 px-4 py-2 rounded-full'>
             <span className='w-2 h-2 bg-gray-400 rounded-full'></span>
@@ -79,7 +80,7 @@ export default function SearchPage() {
         </div>
       )}
 
-      {hasMore && <div ref={observerRef} className='h-4' />}
+      {hasMore && <div ref={observerRef} />}
 
       {isLoadingMore && (
         <div className='mt-8 mb-4 text-center'>
@@ -93,7 +94,7 @@ export default function SearchPage() {
         </div>
       )}
 
-      {!hasMore && movies.length > 0 && !isLoadingMore && (
+      {!hasMore && isMoviesExist && !isLoadingMore && (
         <div className='mt-8 mb-4 text-center'>
           <div className='inline-flex items-center space-x-2 text-gray-500 bg-gray-100 px-4 py-2 rounded-full'>
             <span className='w-2 h-2 bg-gray-400 rounded-full'></span>
@@ -118,11 +119,7 @@ const MovieCard = ({
   ) => void
 }) => {
   const navigate = useNavigate()
-  const poster = movie.poster_path
-    ? `${TMDB_IMG_URL_BASE}${movie.poster_path}`
-    : movie.backdrop_path
-      ? `${TMDB_IMG_URL_BASE}${movie.backdrop_path}`
-      : 'https://picsum.photos/id/1035/200/300'
+  const poster = getMoviePoster(movie.poster_path)
 
   const isCollected = favoriteMovies?.some(_movie => _movie.id === `${movie.id}`)
 
@@ -142,7 +139,7 @@ const MovieCard = ({
 
         <button
           data-testid='collect-movie'
-          className={`absolute top-3 right-3 p-3 md:p-2 rounded-full backdrop-blur-md transition-all duration-200 z-10 text-white ${
+          className={`cursor-pointer absolute top-3 right-3 p-3 md:p-2 rounded-full backdrop-blur-md transition-all duration-200 z-10 text-white ${
             isCollected ? 'bg-red-500/80 hover:bg-red-600/90' : 'bg-black/40 hover:bg-black/60'
           }`}
           onClick={e => {

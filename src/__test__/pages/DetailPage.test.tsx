@@ -5,7 +5,7 @@ import { setupServer } from 'msw/node'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import DetailPage from '@/pages/DetailPage'
-import { TMDB_IMG_URL_BASE } from '@/utils'
+import { DEFAULT_POTSER_COVER, TMDB_IMG_URL_BASE } from '@/utils'
 
 const mocks = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
@@ -57,8 +57,8 @@ afterEach(() => {
 })
 afterAll(() => server.close())
 
-// 測試組件渲染的 wrapper
-const wrapper = ({ children }: { children: React.ReactNode }) => (
+// 測試組件渲染的 RouterWrapper
+const RouterWrapper = ({ children }: { children: React.ReactNode }) => (
   <MemoryRouter>{children}</MemoryRouter>
 )
 
@@ -75,7 +75,7 @@ describe('DetailPage', () => {
       error: null,
     })
 
-    render(<DetailPage />, { wrapper })
+    render(<DetailPage />, { wrapper: RouterWrapper })
 
     // 斷言 loading 文字顯示
     expect(screen.getByTestId('loading')).toHaveTextContent('載入中...')
@@ -89,7 +89,7 @@ describe('DetailPage', () => {
       error: new Error('Failed to fetch'),
     })
 
-    render(<DetailPage />, { wrapper })
+    render(<DetailPage />, { wrapper: RouterWrapper })
 
     // 斷言錯誤訊息顯示
     expect(screen.getByTestId('error')).toHaveTextContent('Failed to fetch')
@@ -108,7 +108,7 @@ describe('DetailPage', () => {
       error: null,
     })
 
-    render(<DetailPage />, { wrapper })
+    render(<DetailPage />, { wrapper: RouterWrapper })
 
     // 等待渲染完成
     await waitFor(() => {
@@ -138,14 +138,14 @@ describe('DetailPage', () => {
       error: null,
     })
 
-    render(<DetailPage />, { wrapper })
+    render(<DetailPage />, { wrapper: RouterWrapper })
 
     // 等待渲染完成
     await waitFor(() => {
       // 斷言圖片
       expect(screen.getByTestId('movie-image')).toHaveAttribute(
         'src',
-        expect.stringContaining('https://picsum.photos/id/1025/300/450')
+        expect.stringContaining(DEFAULT_POTSER_COVER)
       )
     })
   })
@@ -163,7 +163,7 @@ describe('DetailPage', () => {
       error: null,
     })
 
-    render(<DetailPage />, { wrapper })
+    render(<DetailPage />, { wrapper: RouterWrapper })
 
     // 模擬點擊返回按鈕
     await userEvent.click(screen.getByTestId('back-button'))
@@ -189,7 +189,7 @@ describe('DetailPage', () => {
     // 模擬 useLocalStorage 的 getValue 返回空陣列
     mocks.mockGetValue = []
 
-    render(<DetailPage />, { wrapper })
+    render(<DetailPage />, { wrapper: RouterWrapper })
 
     // 模擬點擊收藏按鈕
     await userEvent.click(screen.getByTestId('favorite-button'))

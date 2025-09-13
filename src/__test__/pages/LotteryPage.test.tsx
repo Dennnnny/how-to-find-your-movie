@@ -10,23 +10,21 @@ const mocks = vi.hoisted(() => ({
   mockConfetti: vi.fn(),
 }))
 
-// Mock external dependencies
-// ----------------------------
-// 1. Mock framer-motion to simplify testing animations
+// Mock framer-motion
 vi.mock('framer-motion', () => ({
   motion: {
     div: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   },
 }))
 
-// 2. Mock useLocalStorage hook to control mock data
+// Mock useLocalStorage hook
 vi.mock('@/hooks/useLocalStorage', () => ({
   useLocalStorage: () => ({
     getValue: mocks.mockGetValue,
   }),
 }))
 
-// 3. Mock the confetti utility function
+// Mock the confetti
 vi.mock('@/utils', () => ({
   confetti: mocks.mockConfetti,
 }))
@@ -44,7 +42,6 @@ const RouterWrapper = ({ children }: { children: React.ReactNode }) => (
 )
 
 describe('LotteryPage', () => {
-  // Use fake timers to control setTimeout
   beforeEach(() => {
     vi.clearAllMocks()
     vi.useFakeTimers()
@@ -55,10 +52,8 @@ describe('LotteryPage', () => {
     vi.useRealTimers()
   })
 
-  // --- Test Case 1: No movies saved ---
   describe('當沒有收藏電影時', () => {
     it('應該顯示提示訊息和「馬上去找找」按鈕', () => {
-      // mocks.mockGetValue 預設為 []，但這裡我們需要模擬 null
       mocks.mockGetValue = null
 
       render(<LotteryPage />, { wrapper: RouterWrapper })
@@ -70,7 +65,6 @@ describe('LotteryPage', () => {
     })
   })
 
-  // --- Test Case 2: Movies are saved ---
   describe('當有收藏電影時', () => {
     beforeEach(() => {
       mocks.mockGetValue = mockMovies
@@ -94,7 +88,6 @@ describe('LotteryPage', () => {
     })
 
     it('抽選結束後，應該顯示抽選結果和正確的按鈕狀態', async () => {
-      // Mock Math.random() to make the test deterministic
       vi.spyOn(Math, 'random').mockReturnValue(0)
 
       render(<LotteryPage />, { wrapper: RouterWrapper })
@@ -102,7 +95,6 @@ describe('LotteryPage', () => {
 
       fireEvent.click(spinButton)
 
-      // 快轉時間，模擬 setTimeout 的延遲
       act(() => {
         vi.advanceTimersByTime(4000)
       })
@@ -123,10 +115,8 @@ describe('LotteryPage', () => {
       expect(spinButton).toBeDisabled()
       expect(spinButton).toHaveTextContent('挑選中...')
 
-      // 第二次點擊
       fireEvent.click(spinButton)
 
-      // 狀態應該保持不變
       expect(spinButton).toBeDisabled()
     })
   })

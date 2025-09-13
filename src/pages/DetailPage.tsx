@@ -2,19 +2,19 @@ import Loading from '@/components/Loading'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useMovieDetail } from '@/hooks/useMovieDetail'
 import type { FavoriteMovie } from '@/types'
-import { TMDB_IMG_URL_BASE } from '@/utils'
+import { getMoviePoster } from '@/utils'
 import { useNavigate, useParams } from 'react-router'
 
 export default function DetailPage() {
   const { movieId } = useParams()
   const { movieDetail, isLoading, error } = useMovieDetail(movieId)
   const navigate = useNavigate()
-  const { getValue: favoriteMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
+  const { getValue: collectedMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
 
-  const isCollected = favoriteMovies?.some(movie => movie.id === `${movieDetail?.id}`)
+  const isMovieCollected = collectedMovies?.some(movie => movie.id === `${movieDetail?.id}`)
 
   const handleFavorite = () => {
-    const prevMovies = favoriteMovies ?? []
+    const prevMovies = collectedMovies ?? []
     const isAlreadyFavorited = prevMovies.some(movie => movie.id === `${movieDetail?.id}`)
     if (!isAlreadyFavorited) {
       setValue([
@@ -22,16 +22,14 @@ export default function DetailPage() {
         {
           id: `${movieDetail?.id}`,
           title: movieDetail?.title || '標題缺失',
-          thumbnail: movieDetail?.poster_path
-            ? `${TMDB_IMG_URL_BASE}${movieDetail?.poster_path}`
-            : 'https://picsum.photos/id/1035/200/300',
+          thumbnail: getMoviePoster(movieDetail?.poster_path),
         },
       ])
     }
   }
 
   const handleRemoveFavorite = () => {
-    const deletedMovie = favoriteMovies?.filter(prev => prev.id !== `${movieDetail?.id}`) ?? []
+    const deletedMovie = collectedMovies?.filter(prev => prev.id !== `${movieDetail?.id}`) ?? []
     setValue(deletedMovie)
   }
 
@@ -75,11 +73,7 @@ export default function DetailPage() {
           <div className='flex-shrink-0'>
             <img
               data-testid='movie-image'
-              src={
-                movieDetail.poster_path
-                  ? `${TMDB_IMG_URL_BASE}${movieDetail.poster_path}`
-                  : 'https://picsum.photos/id/1025/300/450'
-              }
+              src={getMoviePoster(movieDetail.poster_path)}
               alt={movieDetail.title}
               className='w-full max-w-[300px] rounded-lg shadow-lg'
             />
@@ -129,11 +123,11 @@ export default function DetailPage() {
               data-testid='favorite-button'
               onClick={handleFavorite}
               className='px-4 py-2 dark:bg-gray-500 border dark:border-none hover:bg-gray-200 text-black font-semibold rounded-lg hover:dark:bg-gray-400 transition cursor-pointer'
-              disabled={isCollected}
+              disabled={isMovieCollected}
             >
-              {isCollected ? '已收藏' : '加入收藏'}
+              {isMovieCollected ? '已收藏' : '加入收藏'}
             </button>
-            {isCollected && (
+            {isMovieCollected && (
               <button
                 data-testid='remove-favorite-button'
                 onClick={handleRemoveFavorite}

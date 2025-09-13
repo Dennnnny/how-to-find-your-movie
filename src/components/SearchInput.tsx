@@ -10,6 +10,8 @@ export default function SearchInput() {
   const [searchOpen, setSearchOpen] = useState(false)
   const inputRef = useRef<HTMLDivElement | null>(null)
   const navigate = useNavigate()
+  const MAX_ROWS_IN_SERACH_MENU = 8
+  const isSearchDisabled = keyword.trim().length === 0
 
   const shouldSearchMenuOpen = searchOpen && keywordsHistory.length > 0
   useOutsideClick(inputRef, () => {
@@ -19,7 +21,6 @@ export default function SearchInput() {
   })
 
   const handleSearch = () => {
-    if (keyword.trim().length === 0) return
     addKeywordToHistory(keyword)
     if (searchOpen) {
       setSearchOpen(false)
@@ -53,7 +54,7 @@ export default function SearchInput() {
             setSearchOpen(true)
           }}
           onKeyDown={e => {
-            if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+            if (e.key === 'Enter' && !e.nativeEvent.isComposing && !isSearchDisabled) {
               handleSearch()
             }
           }}
@@ -81,7 +82,7 @@ export default function SearchInput() {
                 setKeyword(e.target.value)
               }}
               onKeyDown={e => {
-                if (e.key === 'Enter') {
+                if (e.key === 'Enter' && !isSearchDisabled) {
                   handleSearch()
                 }
               }}
@@ -91,7 +92,7 @@ export default function SearchInput() {
           <ul className='flex flex-col gap-1 py-2  overflow-y-auto '>
             {keywordsHistory.map((_keyword, index) => {
               return (
-                index <= 7 && (
+                index < MAX_ROWS_IN_SERACH_MENU && (
                   <li
                     className='flex items-center justify-between px-4 rounded-md hover:bg-[#f1f1f1] dark:hover:bg-[#444746] cursor-pointer'
                     key={_keyword}
@@ -121,7 +122,7 @@ export default function SearchInput() {
               onClick={() => {
                 addKeywordToHistory(keyword)
               }}
-              disabled={keyword.trim().length === 0}
+              disabled={isSearchDisabled}
             >
               搜尋
             </LinkButton>

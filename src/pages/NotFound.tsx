@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import LinkButton from '@/components/LinkButton'
 
 export default function NotFound() {
   return (
@@ -8,12 +8,7 @@ export default function NotFound() {
       <p className='text-gray-500 dark:text-gray-50 mb-8 text-center max-w-md px-4'>
         抱歉，您訪問的頁面不存在或已被移除。
       </p>
-      <Link
-        to='/'
-        className='px-6 py-3 rounded-lg transition-colors text-gray-300 border-1 bg-gray-800 hover:bg-gray-900'
-      >
-        返回首頁
-      </Link>
+      <LinkButton to='/'>返回首頁</LinkButton>
     </div>
   )
 }

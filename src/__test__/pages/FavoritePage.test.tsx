@@ -42,7 +42,6 @@ vi.mock('@dnd-kit/core', () => ({
     children: React.ReactNode
     onDragEnd: (event: DragEndEvent) => void
   }) => {
-    // 儲存 onDragEnd 供測試使用
     dndContextMock.onDragEnd = onDragEnd
     return <div>{children}</div>
   },
@@ -138,7 +137,6 @@ describe('FavoritePage', () => {
     it('拖放電影項目時，應該更新清單順序', () => {
       render(<FavoritePage />, { wrapper: RouterWrapper })
 
-      // 模擬拖放事件
       if (dndContextMock.onDragEnd) {
         dndContextMock.onDragEnd({
           active: { id: '1', data: { current: { index: 0 } } },

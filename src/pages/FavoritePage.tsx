@@ -77,7 +77,8 @@ const DraggableMovie = ({
 
 export default function FavoritePage() {
   const navigate = useNavigate()
-  const { getValue: favoriteMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
+  const { getValue: collectedMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
+  const isCollectedMoviesExist = collectedMovies && collectedMovies?.length > 0
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
@@ -90,7 +91,7 @@ export default function FavoritePage() {
     (event: DragEndEvent) => {
       const { active, over } = event
       if (over && active.id !== over.id) {
-        const originList = favoriteMovies ?? []
+        const originList = collectedMovies ?? []
         const oldIndex = originList.findIndex(movie => movie.id === active.id)
         const newIndex = originList.findIndex(movie => movie.id === over.id)
         const newMovies = [...originList]
@@ -99,20 +100,20 @@ export default function FavoritePage() {
         setValue(newMovies)
       }
     },
-    [favoriteMovies, setValue]
+    [collectedMovies, setValue]
   )
 
   const handleDelete = useCallback(
     (id: string) => {
-      const updatedMovies = favoriteMovies?.filter(movie => movie.id !== id) ?? []
+      const updatedMovies = collectedMovies?.filter(movie => movie.id !== id) ?? []
       setValue(updatedMovies)
     },
-    [favoriteMovies, setValue]
+    [collectedMovies, setValue]
   )
 
   return (
     <div className='max-w-4xl mx-auto p-6 max-h-full'>
-      {favoriteMovies?.length === 0 ? (
+      {!isCollectedMoviesExist ? (
         <div className='flex flex-col items-center justify-center h-[50vh] text-center gap-4'>
           <p data-testid='empty-message' className='text-2xl text-gray-600'>
             還沒有收藏任何電影
@@ -129,7 +130,7 @@ export default function FavoritePage() {
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
           <h1 className='font-bold mb-4'>收藏清單</h1>
           <ul className='flex flex-col gap-3 p-4 max-h-[75dvh] overflow-y-auto bg-gray-200/20 dark:bg-gray-900/20 rounded-lg shadow-xl'>
-            {favoriteMovies?.map((movie, index) => (
+            {collectedMovies?.map((movie, index) => (
               <DraggableMovie key={movie.id} movie={movie} index={index} onDelete={handleDelete} />
             ))}
           </ul>

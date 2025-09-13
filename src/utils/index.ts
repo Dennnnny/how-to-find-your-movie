@@ -2,6 +2,11 @@ import type { Particle } from '@/types'
 
 export const TMDB_API_BASE = 'https://api.themoviedb.org/3'
 export const TMDB_IMG_URL_BASE = 'https://image.tmdb.org/t/p/original'
+export const DEFAULT_POTSER_COVER = 'https://picsum.photos/id/1035/200/300'
+
+export const getMoviePoster = (path?: string | null) => {
+  return path ? `${TMDB_IMG_URL_BASE}${path}` : DEFAULT_POTSER_COVER
+}
 
 const colors = ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#F72585']
 
