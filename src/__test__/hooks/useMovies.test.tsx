@@ -316,9 +316,7 @@ describe('useMovies', () => {
         expect(result.current.error).toBeDefined()
       })
 
-      expect(result.current.error?.message).toBe(
-        '電影資料庫 API 出現錯誤, 狀態 = 444, 訊息 = something worng'
-      )
+      expect(result.current.error?.message).toBe('電影資料庫 API 出現錯誤')
       expect(result.current.movies).toHaveLength(0)
     })
 
