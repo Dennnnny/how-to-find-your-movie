@@ -6,6 +6,7 @@ import { useMovieDetail } from '@/hooks/useMovieDetail'
 import type { TmdbMovieDetail } from '@/types'
 import { TMDB_API_BASE } from '@/utils'
 import type { ReactNode } from 'react'
+import { adaptMovieDetail } from '@/utils/adapter'
 
 // 測試用的假資料
 const mockMovieDetail: TmdbMovieDetail = {
@@ -51,6 +52,13 @@ const mockMovieDetail2: TmdbMovieDetail = {
   id: 456,
   title: 'Another Test Movie',
   overview: 'This is another test movie.',
+}
+
+const mockWrongTypeMovieDetail = {
+  ...mockMovieDetail,
+  id: '456',
+  genres: { id: 123, name: 'test' },
+  runtime: 'test',
 }
 
 // 設定 MSW server，預設捕獲所有請求
@@ -136,7 +144,7 @@ describe('useMovieDetail', () => {
         expect(result.current.isLoading).toBe(false)
       })
 
-      expect(result.current.movieDetail).toEqual(mockMovieDetail)
+      expect(result.current.movieDetail).toEqual(adaptMovieDetail(mockMovieDetail))
       expect(result.current.movieDetail?.title).toBe('Test Movie')
       expect(result.current.movieDetail?.id).toBe(123)
       expect(result.current.error).toBeUndefined()
@@ -199,15 +207,35 @@ describe('useMovieDetail', () => {
       const detail = result.current.movieDetail!
 
       expect(detail.overview).toBe('This is a test movie overview.')
-      expect(detail.release_date).toBe('2024-01-01')
+      expect(detail.releaseYear).toBe('2024')
       expect(detail.runtime).toBe(120)
-      expect(detail.vote_average).toBe(8.5)
+      expect(detail.voteAverage).toBe('8.5')
       expect(detail.genres).toHaveLength(2)
-      expect(detail.genres[0].name).toBe('Action')
-      expect(detail.production_companies).toHaveLength(1)
-      expect(detail.production_companies[0].name).toBe('Test Studio')
-      expect(detail.budget).toBe(100000000)
-      expect(detail.revenue).toBe(500000000)
+      expect(detail.genres[0]).toBe('Action')
+      expect(detail.productionCompanies).toHaveLength(1)
+      expect(detail.productionCompanies[0]).toBe('Test Studio')
+    })
+
+    it('假設有一個或多個欄位是錯誤的回傳時，應該要拿到預設的值', async () => {
+      server.resetHandlers(
+        http.get(`${TMDB_API_BASE}/movie/666`, () => {
+          return HttpResponse.json(mockWrongTypeMovieDetail)
+        })
+      )
+
+      const { result } = renderHook(() => useMovieDetail('666'), {
+        wrapper: SWRWrapper,
+      })
+
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false)
+      })
+
+      const detail = result.current.movieDetail!
+
+      expect(detail.releaseYear).toBe('2024')
+      expect(detail.genres).toStrictEqual([])
+      expect(detail.runtime).toBe(0)
     })
   })
 
@@ -215,7 +243,7 @@ describe('useMovieDetail', () => {
     it('應該處理 404 錯誤', async () => {
       server.resetHandlers(
         http.get(`${TMDB_API_BASE}/movie/999`, () => {
-          return new HttpResponse(null, { status: 404 })
+          return HttpResponse.json({ error: '' }, { status: 444, statusText: 'something worng' })
         })
       )
 
@@ -227,7 +255,7 @@ describe('useMovieDetail', () => {
         expect(result.current.error).toBeDefined()
       })
 
-      expect(result.current.error?.message).toBe('API request failed')
+      expect(result.current.error?.message).toBe('電影資料庫 API 出現錯誤')
       expect(result.current.movieDetail).toBeUndefined()
       expect(result.current.isLoading).toBe(false)
     })
@@ -247,7 +275,7 @@ describe('useMovieDetail', () => {
         expect(result.current.error).toBeDefined()
       })
 
-      expect(result.current.error?.message).toBe('API request failed')
+      expect(result.current.error?.message).toBe('電影資料庫 API 出現錯誤')
       expect(result.current.movieDetail).toBeUndefined()
     })
 

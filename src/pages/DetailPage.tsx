@@ -1,10 +1,10 @@
-import LinkButton from '@/components/LinkButton'
+import ErrorDisplay from '@/components/ErrorDisplay'
 import Loading from '@/components/Loading'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useMovieDetail } from '@/hooks/useMovieDetail'
 import type { CollectedMovie } from '@/types'
-import { getMoviePoster } from '@/utils'
 import { useNavigate, useParams } from 'react-router'
+import NotFound from './NotFound'
 
 export default function DetailPage() {
   const { movieId } = useParams()
@@ -15,15 +15,16 @@ export default function DetailPage() {
   const isMovieCollected = collectedMovies?.some(movie => movie.id === `${movieDetail?.id}`)
 
   const handleFavorite = () => {
+    if (!movieDetail) return
     const prevMovies = collectedMovies ?? []
-    const isAlreadyFavorited = prevMovies.some(movie => movie.id === `${movieDetail?.id}`)
+    const isAlreadyFavorited = prevMovies.some(movie => movie.id === `${movieDetail.id}`)
     if (!isAlreadyFavorited) {
       setValue([
         ...prevMovies,
         {
-          id: `${movieDetail?.id}`,
-          title: movieDetail?.title || '標題缺失',
-          thumbnail: getMoviePoster(movieDetail?.poster_path),
+          id: `${movieDetail.id}`,
+          title: movieDetail.title,
+          thumbnail: movieDetail.posterUrl,
         },
       ])
     }
@@ -38,25 +39,17 @@ export default function DetailPage() {
     return <Loading />
   }
 
-  if (error || !movieDetail) {
-    return (
-      <div
-        className='h-full flex items-center justify-center bg-gray-900 text-white'
-        data-testid='error'
-      >
-        <div className='text-center'>
-          <h2 className='text-2xl font-bold mb-4'>錯誤</h2>
-          <p className='text-gray-400'>{error?.message || '無法載入電影資訊'}</p>
-          <LinkButton to={-1}>返回</LinkButton>
-        </div>
-      </div>
-    )
+  if (error) {
+    return <ErrorDisplay error={error} />
+  }
+
+  if (!movieDetail) {
+    return <NotFound />
   }
 
   return (
     <section className='h-full text-white py-8'>
       <div className='container mx-auto px-4'>
-        {/* Back Button */}
         <button
           data-testid='back-button'
           onClick={() => navigate(-1)}
@@ -69,26 +62,25 @@ export default function DetailPage() {
           <div className='flex-shrink-0'>
             <img
               data-testid='movie-image'
-              src={getMoviePoster(movieDetail.poster_path)}
+              src={movieDetail.posterUrl}
               alt={movieDetail.title}
               className='w-full max-w-[300px] rounded-lg shadow-lg'
             />
           </div>
 
-          {/* Movie Details */}
           <div className='flex-1 text-gray-700 dark:text-gray-400 gap-8'>
             <h1 data-testid='movie-title' className='text-3xl md:text-4xl font-bold mb-4'>
               {movieDetail.title}
-              {movieDetail.original_title !== movieDetail.title && (
-                <span className='text-xl  block mt-1'>{movieDetail.original_title}</span>
+              {movieDetail.originalTitle !== movieDetail.title && (
+                <span className='text-xl  block mt-1'>{movieDetail.originalTitle}</span>
               )}
             </h1>
 
             <div className='grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 dark:text-gray-400 mb-4'>
               <div>
                 <p data-testid='release'>
-                  <span className='font-semibold '>發行日期: </span>
-                  {movieDetail.release_date?.split('-')[0] || '-'}
+                  <span className='font-semibold '>發行年份: </span>
+                  {movieDetail.releaseYear}
                 </p>
                 <p data-testid='runtime'>
                   <span className='font-semibold '>影片時長: </span>
@@ -98,11 +90,11 @@ export default function DetailPage() {
               <div>
                 <p data-testid='genres'>
                   <span className='font-semibold '>影片分類: </span>
-                  {movieDetail.genres?.map(genre => genre.name).join(', ') || '無'}
+                  {movieDetail.genres.join(', ') || '無'}
                 </p>
                 <p data-testid='votes'>
                   <span className='font-semibold '>評分票數: </span>
-                  {movieDetail.vote_average?.toFixed(1)} ({movieDetail.vote_count} 票)
+                  {movieDetail.voteAverage} ({movieDetail.voteCount} 票)
                 </p>
               </div>
             </div>
@@ -142,7 +134,7 @@ export default function DetailPage() {
             <div>
               <p className=''>
                 <span className='font-semibold '>語言: </span>
-                {movieDetail.spoken_languages?.map(lang => lang.name).join(', ') || '無'}
+                {movieDetail.spokenLanguages.join(', ') || '無'}
               </p>
               <p className=''>
                 <span className='font-semibold '>狀態: </span>
@@ -152,11 +144,11 @@ export default function DetailPage() {
             <div>
               <p className=''>
                 <span className='font-semibold '>製作公司: </span>
-                {movieDetail.production_companies?.map(company => company.name).join(', ') || '無'}
+                {movieDetail.productionCompanies.join(', ') || '無'}
               </p>
               <p className=''>
                 <span className='font-semibold '>製作國家: </span>
-                {movieDetail.production_countries?.map(country => country.name).join(', ') || '無'}
+                {movieDetail.productionCountries.join(', ') || '無'}
               </p>
             </div>
           </div>

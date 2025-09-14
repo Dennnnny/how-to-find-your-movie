@@ -6,6 +6,38 @@ import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import DetailPage from '@/pages/DetailPage'
 import { DEFAULT_POTSER_COVER, TMDB_IMG_URL_BASE } from '@/utils'
+import { adaptMovieDetail } from '@/utils/adapter'
+
+const mockReturnMovieDetail = adaptMovieDetail({
+  id: 1,
+  title: 'Test Movie',
+  poster_path: '/path.jpg',
+  imdb_id: 'tt123',
+  release_date: '2024-10-10',
+  runtime: 100,
+  genres: [
+    { id: 1, name: 'test1' },
+    { id: 2, name: 'test2' },
+  ],
+  vote_average: 5,
+  vote_count: 10,
+  adult: false,
+  backdrop_path: null,
+  belongs_to_collection: null,
+  budget: 0,
+  homepage: null,
+  original_language: '',
+  original_title: '',
+  overview: '',
+  popularity: 0,
+  production_companies: [],
+  production_countries: [],
+  revenue: 0,
+  spoken_languages: [],
+  status: '',
+  tagline: null,
+  video: false,
+})
 
 const mocks = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
@@ -99,17 +131,7 @@ describe('DetailPage', () => {
     // 模擬 useMovieDetail 返回有效資料
 
     mocks.mockUseMovieDetail.mockReturnValue({
-      movieDetail: {
-        id: 1,
-        title: 'Test Movie',
-        poster_path: '/path.jpg',
-        imdb_id: 'tt123',
-        release_date: '2024-10-10',
-        runtime: 100,
-        genres: [{ name: 'test1' }, { name: 'test2' }],
-        vote_average: 5,
-        vote_count: 10,
-      },
+      movieDetail: mockReturnMovieDetail,
       isLoading: false,
       error: null,
     })
@@ -141,12 +163,33 @@ describe('DetailPage', () => {
   it('當成功載入資料，卻沒有電影海報時，使用預設圖片', async () => {
     // 模擬 useMovieDetail 返回有效資料
     mocks.mockUseMovieDetail.mockReturnValue({
-      movieDetail: {
+      movieDetail: adaptMovieDetail({
         id: 1,
         title: 'Test Movie',
-        poster_path: null,
+        poster_path: null, // 這裡沒拿到值
         imdb_id: 'tt123',
-      },
+        adult: false,
+        backdrop_path: null,
+        belongs_to_collection: null,
+        budget: 0,
+        genres: [],
+        homepage: null,
+        original_language: '',
+        original_title: '',
+        overview: '',
+        popularity: 0,
+        production_companies: [],
+        production_countries: [],
+        release_date: '',
+        revenue: 0,
+        runtime: 0,
+        spoken_languages: [],
+        status: '',
+        tagline: null,
+        video: false,
+        vote_average: 0,
+        vote_count: 0,
+      }),
       isLoading: false,
       error: null,
     })
@@ -166,12 +209,7 @@ describe('DetailPage', () => {
   it('點擊「返回」按鈕時，觸發導航到上一頁', async () => {
     // 模擬 useMovieDetail 返回有效資料（避免錯誤或載入狀態）
     mocks.mockUseMovieDetail.mockReturnValue({
-      movieDetail: {
-        id: 1,
-        title: 'Test Movie',
-        backdrop_path: '/path.jpg',
-        imdb_id: 'tt123',
-      },
+      movieDetail: mockReturnMovieDetail,
       isLoading: false,
       error: null,
     })
@@ -188,13 +226,7 @@ describe('DetailPage', () => {
   it('點擊「收藏」按鈕時，將電影添加到本地儲存', async () => {
     // 模擬 useMovieDetail 返回有效資料
     mocks.mockUseMovieDetail.mockReturnValue({
-      movieDetail: {
-        id: 1,
-        title: 'Test Movie',
-        backdrop_path: '/path.jpg',
-        imdb_id: 'tt123',
-        poster_path: '/Movie1 Poster',
-      },
+      movieDetail: mockReturnMovieDetail,
       isLoading: false,
       error: null,
     })
@@ -212,7 +244,7 @@ describe('DetailPage', () => {
       {
         id: '1',
         title: 'Test Movie',
-        thumbnail: `${TMDB_IMG_URL_BASE}/Movie1 Poster`,
+        thumbnail: `${TMDB_IMG_URL_BASE}/path.jpg`,
       },
     ])
   })
