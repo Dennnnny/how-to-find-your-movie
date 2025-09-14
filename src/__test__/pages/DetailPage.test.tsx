@@ -97,12 +97,18 @@ describe('DetailPage', () => {
 
   it('當成功載入資料時，顯示電影標題、圖片和按鈕', async () => {
     // 模擬 useMovieDetail 返回有效資料
+
     mocks.mockUseMovieDetail.mockReturnValue({
       movieDetail: {
         id: 1,
         title: 'Test Movie',
         poster_path: '/path.jpg',
         imdb_id: 'tt123',
+        release_date: '2024-10-10',
+        runtime: 100,
+        genres: [{ name: 'test1' }, { name: 'test2' }],
+        vote_average: 5,
+        vote_count: 10,
       },
       isLoading: false,
       error: null,
@@ -123,6 +129,13 @@ describe('DetailPage', () => {
       // 斷言按鈕存在
       expect(screen.getByTestId('back-button')).toBeInTheDocument()
       expect(screen.getByTestId('favorite-button')).toBeInTheDocument()
+
+      expect(screen.getByTestId('release')).toHaveTextContent('2024-10-10'.split('-')[0])
+      expect(screen.getByTestId('runtime')).toHaveTextContent('100')
+      expect(screen.getByTestId('genres')).toHaveTextContent(
+        [{ name: 'test1' }, { name: 'test2' }].map(genre => genre.name).join(', ')
+      )
+      expect(screen.getByTestId('votes')).toHaveTextContent('5.0 (10 票)')
     })
   })
   it('當成功載入資料，卻沒有電影海報時，使用預設圖片', async () => {

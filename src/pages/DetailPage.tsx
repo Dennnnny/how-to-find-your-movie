@@ -80,7 +80,7 @@ export default function DetailPage() {
           </div>
 
           {/* Movie Details */}
-          <div className='flex-1 text-gray-700 dark:text-gray-400'>
+          <div className='flex-1 text-gray-700 dark:text-gray-400 gap-8'>
             <h1 data-testid='movie-title' className='text-3xl md:text-4xl font-bold mb-4'>
               {movieDetail.title}
               {movieDetail.original_title !== movieDetail.title && (
@@ -88,28 +88,27 @@ export default function DetailPage() {
               )}
             </h1>
 
-            <div className='flex flex-wrap gap-4 mb-6 '>
-              {movieDetail.release_date && (
-                <>
-                  <span>{movieDetail.release_date.split('-')[0]}</span>
-                  <span>•</span>
-                </>
-              )}
-              {movieDetail.runtime && (
-                <>
-                  <span>{movieDetail.runtime} 分鐘</span>
-                  <span>•</span>
-                </>
-              )}
-              {movieDetail.genres?.length > 0 && (
-                <>
-                  <span>{movieDetail.genres.map(genre => genre.name).join(', ')}</span>
-                  <span>•</span>
-                </>
-              )}
-              <span>
-                評分: {movieDetail.vote_average?.toFixed(1)} ({movieDetail.vote_count} 票)
-              </span>
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 dark:text-gray-400 mb-4'>
+              <div>
+                <p data-testid='release'>
+                  <span className='font-semibold '>發行日期: </span>
+                  {movieDetail.release_date?.split('-')[0] || '-'}
+                </p>
+                <p data-testid='runtime'>
+                  <span className='font-semibold '>影片時長: </span>
+                  {movieDetail.runtime} 分鐘
+                </p>
+              </div>
+              <div>
+                <p data-testid='genres'>
+                  <span className='font-semibold '>影片分類: </span>
+                  {movieDetail.genres?.map(genre => genre.name).join(', ') || '無'}
+                </p>
+                <p data-testid='votes'>
+                  <span className='font-semibold '>評分票數: </span>
+                  {movieDetail.vote_average?.toFixed(1)} ({movieDetail.vote_count} 票)
+                </p>
+              </div>
             </div>
 
             <div>
