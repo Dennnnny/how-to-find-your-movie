@@ -43,22 +43,26 @@ export default function SearchInput() {
         className={`flex gap-4 md:w-xl px-4 py-3  ${shouldSearchMenuOpen ? 'rounded-tl-[1.5rem] rounded-tr-[1.5rem] rounded-bl-none rounded-br-none' : 'rounded-full'}  bg-white dark:bg-[#4d5156] border shadow-md dark:border-none`}
       >
         <span>&#128269;</span>
-        <input
-          data-testid='search-input'
-          className='outline-none w-full'
-          value={keyword}
-          onChange={e => {
-            setKeyword(e.target.value)
-          }}
-          onFocus={() => {
-            setSearchOpen(true)
-          }}
-          onKeyDown={e => {
-            if (e.key === 'Enter' && !e.nativeEvent.isComposing && !isSearchDisabled) {
-              handleSearch()
-            }
-          }}
-        />
+        <label className='w-full'>
+          <input
+            aria-label='Search Input'
+            name='Search Input'
+            data-testid='search-input'
+            className='outline-none w-full'
+            value={keyword}
+            onChange={e => {
+              setKeyword(e.target.value)
+            }}
+            onFocus={() => {
+              setSearchOpen(true)
+            }}
+            onKeyDown={e => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing && !isSearchDisabled) {
+                handleSearch()
+              }
+            }}
+          />
+        </label>
       </div>
 
       {shouldSearchMenuOpen && (
@@ -75,19 +79,23 @@ export default function SearchInput() {
             >
               &larr;
             </span>
-            <input
-              data-testid='mobile-search-input'
-              value={keyword}
-              onChange={e => {
-                setKeyword(e.target.value)
-              }}
-              onKeyDown={e => {
-                if (e.key === 'Enter' && !isSearchDisabled) {
-                  handleSearch()
-                }
-              }}
-              className='py-2 flex-grow outline-none bg-transparent text-google-light-text dark:text-google-dark-text'
-            />
+            <label className='w-full'>
+              <input
+                aria-label='Search Input'
+                name='Search Input'
+                data-testid='mobile-search-input'
+                value={keyword}
+                onChange={e => {
+                  setKeyword(e.target.value)
+                }}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && !isSearchDisabled) {
+                    handleSearch()
+                  }
+                }}
+                className='py-2 flex-grow outline-none bg-transparent text-google-light-text dark:text-google-dark-text'
+              />
+            </label>
           </div>
           <ul className='flex flex-col gap-1 py-2  overflow-y-auto '>
             {keywordsHistory.map((_keyword, index) => {

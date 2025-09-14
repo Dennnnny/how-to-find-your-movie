@@ -21,19 +21,21 @@ export default function MovieCard({
 
   return (
     <div
-      className='group relative w-full bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 cursor-pointer border border-gray-700/50'
+      className='group relative w-full dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 cursor-pointer border border-gray-700/50'
       onClick={() => {
         navigate(`/movie/${movie.id}`)
       }}
     >
       <div className='relative aspect-[2/3] overflow-hidden'>
         <img
+          loading='lazy'
           src={poster}
           alt={`${movie.title} poster`}
           className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'
         />
 
         <button
+          aria-label='Collect Movie'
           data-testid='collect-movie'
           className={`cursor-pointer absolute top-3 right-3 p-3 md:p-2 rounded-full backdrop-blur-md transition-all duration-200 z-10 text-white ${
             isCollected ? 'bg-red-500/80 hover:bg-red-600/90' : 'bg-black/40 hover:bg-black/60'

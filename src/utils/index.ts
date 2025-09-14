@@ -1,7 +1,7 @@
 import type { Particle } from '@/types'
 
 export const TMDB_API_BASE = 'https://api.themoviedb.org/3'
-export const TMDB_IMG_URL_BASE = 'https://image.tmdb.org/t/p/original'
+export const TMDB_IMG_URL_BASE = 'https://image.tmdb.org/t/p/w300'
 export const DEFAULT_POTSER_COVER = 'https://picsum.photos/id/1035/200/300'
 
 export const getMoviePoster = (path?: string | null) => {

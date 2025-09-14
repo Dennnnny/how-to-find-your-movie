@@ -61,6 +61,7 @@ export default function DetailPage() {
         <div className='flex flex-col md:flex-row gap-8'>
           <div className='flex-shrink-0'>
             <img
+              loading='lazy'
               data-testid='movie-image'
               src={movieDetail.posterUrl}
               alt={movieDetail.title}

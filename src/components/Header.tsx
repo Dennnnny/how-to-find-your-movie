@@ -44,7 +44,7 @@ export default function Header() {
   return (
     <header className='flex justify-between items-center p-4 bg-[#f8f8f8] dark:bg-[#171717] text-[#202124] dark:text-[#e8e8e8]'>
       <Link to='/' data-testid='logo'>
-        <img className='w-8 h-8' src='/logo.svg' />
+        <img alt='logo' className='w-8 h-8' src='/logo.svg' />
       </Link>
       {showSearchInput && <SearchInput />}
       <div className='relative'>

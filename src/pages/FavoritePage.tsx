@@ -86,7 +86,7 @@ const DraggableMovie = ({
           data-testid={`selected-${movie.id}`}
           className='p-4 flex gap-4 border-gray-400 border-t-0 border-1 rounded-b-xl shadow-lg'
         >
-          <img className='h-25 rounded' src={movie.thumbnail} />
+          <img loading='lazy' alt={movie.title} className='h-25 rounded' src={movie.thumbnail} />
           <div className='flex flex-col items-start justify-around'>
             <h3 className='text-md font-bold'>{movie.title}</h3>
             <LinkButton data-testid='go-to-detail' to={`/movie/${movie.id}`}>

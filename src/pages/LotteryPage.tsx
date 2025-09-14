@@ -67,7 +67,11 @@ export default function LotteryPage() {
                 key={`${item.id}-${idx}`}
                 className='relative w-32 h-40 gap-4 my-10 last:my-0 last:border-b-0 flex items-center justify-center border-b dark:border-neutral-200 text-lg font-bold'
               >
-                <img className='absolute rounded-md w-full h-40 ' src={`${item.thumbnail}`} />
+                <img
+                  className='absolute rounded-md w-full h-40'
+                  alt={item.title}
+                  src={`${item.thumbnail}`}
+                />
                 <p className='relative top-[65px] px-1 rounded-md text-black/90 truncate bg-white/30  dark:bg-gray-800/30 backdrop-blur-md border-2 border-black dark:border-white dark:text-white z-100 bottom-0 '>
                   {item.title.length > 20 ? `${item.title.slice(0, 20)}...` : item.title}
                 </p>
