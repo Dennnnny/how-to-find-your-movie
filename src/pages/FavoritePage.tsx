@@ -11,21 +11,24 @@ import {
   type DragEndEvent,
 } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import type { FavoriteMovie } from '@/types'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
+import LinkButton from '@/components/LinkButton'
 
 const DraggableMovie = ({
   movie,
   index,
   onDelete,
+  isActive,
+  setActive,
 }: {
   movie: FavoriteMovie
   index: number
   onDelete: (id: string) => void
+  isActive: boolean
+  setActive: (id: string) => void
 }) => {
-  const navigate = useNavigate()
-
   const { setNodeRef: droppableRef, isOver } = useDroppable({
     id: movie.id,
     data: { index },
@@ -47,31 +50,53 @@ const DraggableMovie = ({
   }
 
   return (
-    <li
-      ref={node => {
-        droppableRef(node)
-        draggableRef(node)
-      }}
-      style={style}
-      className='flex items-center gap-4 p-4 bg-gray-300/50 dark:bg-gray-700/50 backdrop-blur-xl rounded-lg shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer'
-      onClick={() => navigate(`/movie/${movie.id}`)}
-      data-testid={`${movie.id}`}
-    >
-      <span className='cursor-grab select-none' {...listeners} {...attributes}>
-        :::
-      </span>
-      <p className='flex-1 text-lg dark:text-gray-400'>{movie.title}</p>
-      <button
-        data-testid={`delete-button-${movie.id}`}
-        className='px-3 py-1 text-red-500  rounded-md hover:bg-red-200 transition-colors duration-150 cursor-pointer'
-        onClick={e => {
-          e.stopPropagation()
-          onDelete(movie.id)
+    <>
+      <li
+        ref={node => {
+          droppableRef(node)
+          draggableRef(node)
+        }}
+        style={style}
+        className='flex items-center gap-4 p-4 bg-gray-300/50 dark:bg-gray-700/50 backdrop-blur-xl rounded-lg shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer'
+        data-testid={`${movie.id}`}
+        onClick={() => {
+          if (isActive) {
+            setActive('')
+          } else {
+            setActive(movie.id)
+          }
         }}
       >
-        刪除
-      </button>
-    </li>
+        <span className='cursor-grab select-none' {...listeners} {...attributes}>
+          :::
+        </span>
+        <p className='flex-1 text-lg dark:text-gray-400'>{movie.title}</p>
+        <button
+          data-testid={`delete-button-${movie.id}`}
+          className='px-3 py-1 text-red-500  rounded-md hover:bg-red-200 transition-colors duration-150 cursor-pointer'
+          onClick={e => {
+            e.stopPropagation()
+            onDelete(movie.id)
+          }}
+        >
+          刪除
+        </button>
+      </li>
+      {isActive && (
+        <div
+          data-testid={`selected-${movie.id}`}
+          className='p-4 flex gap-4 border-gray-400 border-t-0 border-1 rounded-b-xl shadow-lg'
+        >
+          <img className='h-25 rounded' src={movie.thumbnail} />
+          <div className='flex flex-col items-start justify-around'>
+            <h3 className='text-md font-bold'>{movie.title}</h3>
+            <LinkButton data-testid='go-to-detail' to={`/movie/${movie.id}`}>
+              <p className='text-sm'>查看詳情</p>
+            </LinkButton>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -79,6 +104,7 @@ export default function FavoritePage() {
   const navigate = useNavigate()
   const { getValue: collectedMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
   const isCollectedMoviesExist = collectedMovies && collectedMovies?.length > 0
+  const [selectedMovieId, setSelectedMovieId] = useState('')
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
@@ -127,11 +153,27 @@ export default function FavoritePage() {
           </button>
         </div>
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleDragEnd}
+          onDragStart={() => {
+            setSelectedMovieId('')
+          }}
+        >
           <h1 className='font-bold mb-4'>收藏清單</h1>
           <ul className='flex flex-col gap-3 p-4 max-h-[75dvh] overflow-y-auto bg-gray-200/20 dark:bg-gray-900/20 rounded-lg shadow-xl'>
             {collectedMovies?.map((movie, index) => (
-              <DraggableMovie key={movie.id} movie={movie} index={index} onDelete={handleDelete} />
+              <DraggableMovie
+                key={movie.id}
+                movie={movie}
+                index={index}
+                onDelete={handleDelete}
+                isActive={selectedMovieId === movie.id}
+                setActive={id => {
+                  setSelectedMovieId(id)
+                }}
+              />
             ))}
           </ul>
         </DndContext>

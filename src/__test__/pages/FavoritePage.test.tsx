@@ -115,12 +115,15 @@ describe('FavoritePage', () => {
       expect(screen.getByTestId('delete-button-2')).toBeInTheDocument()
     })
 
-    it('點擊電影項目時，應該導航到電影詳情頁', () => {
+    it('點擊電影項目時，應該出現電影詳情元件', () => {
       render(<FavoritePage />, { wrapper: RouterWrapper })
 
       fireEvent.click(screen.getByTestId('1'))
+      const detailInfo = screen.getByTestId('selected-1')
+      const linkToMovieDetail = screen.getByTestId('go-to-detail')
 
-      expect(mocks.mockNavigate).toHaveBeenCalledWith('/movie/1')
+      expect(detailInfo).toBeInTheDocument()
+      expect(linkToMovieDetail).toHaveAttribute('href', '/movie/1')
     })
 
     it('點擊刪除按鈕時，應該從收藏清單移除電影', () => {
