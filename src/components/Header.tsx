@@ -49,6 +49,7 @@ export default function Header() {
       {showSearchInput && <SearchInput />}
       <div className='relative'>
         <button
+          id='menu'
           data-testid='menu-toggle'
           onClick={toggleMenu}
           className='focus:outline-none cursor-pointer'
