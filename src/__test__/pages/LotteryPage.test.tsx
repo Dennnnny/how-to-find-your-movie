@@ -2,11 +2,11 @@ import { render, screen, fireEvent, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
 import LotteryPage from '@/pages/LotteryPage'
-import type { FavoriteMovie } from '@/types'
+import type { CollectedMovie } from '@/types'
 
 // 使用 vi.hoisted 定義 mock 函數和資料
 const mocks = vi.hoisted(() => ({
-  mockGetValue: null as FavoriteMovie[] | null,
+  mockGetValue: null as CollectedMovie[] | null,
   mockConfetti: vi.fn(),
 }))
 
@@ -30,7 +30,7 @@ vi.mock('@/utils', () => ({
 }))
 
 // Mock movie data
-const mockMovies: FavoriteMovie[] = [
+const mockMovies: CollectedMovie[] = [
   { id: '1', title: '電影 A', thumbnail: 'a.jpg' },
   { id: '2', title: '電影 B', thumbnail: 'b.jpg' },
   { id: '3', title: '電影 C', thumbnail: 'c.jpg' },

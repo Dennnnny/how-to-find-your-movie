@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router'
 import { useCallback, useEffect, useRef } from 'react'
-import type { FavoriteMovie } from '@/types'
+import type { CollectedMovie } from '@/types'
 import { useMovies } from '@/hooks/useMovies'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import Loading from '@/components/Loading'
@@ -10,7 +10,7 @@ export default function SearchPage() {
   const [searchParams] = useSearchParams()
   const query = searchParams.get('query')
   const { movies, isLoading, isLoadingMore, hasMore, loadMore, error } = useMovies(query)
-  const { getValue: collectedMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
+  const { getValue: collectedMovies, setValue } = useLocalStorage<CollectedMovie[]>('movies')
 
   const observerRef = useRef<HTMLDivElement | null>(null)
   const lastLoadTime = useRef(0)
@@ -64,7 +64,7 @@ export default function SearchPage() {
           <MovieCard
             key={movie.id}
             movie={movie}
-            favoriteMovies={collectedMovies}
+            collectedMovies={collectedMovies}
             onCollect={setValue}
           />
         ))}

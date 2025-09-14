@@ -12,7 +12,7 @@ import {
 } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
 import { useCallback, useState } from 'react'
-import type { FavoriteMovie } from '@/types'
+import type { CollectedMovie } from '@/types'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import LinkButton from '@/components/LinkButton'
 
@@ -23,7 +23,7 @@ const DraggableMovie = ({
   isActive,
   setActive,
 }: {
-  movie: FavoriteMovie
+  movie: CollectedMovie
   index: number
   onDelete: (id: string) => void
   isActive: boolean
@@ -102,7 +102,7 @@ const DraggableMovie = ({
 
 export default function FavoritePage() {
   const navigate = useNavigate()
-  const { getValue: collectedMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
+  const { getValue: collectedMovies, setValue } = useLocalStorage<CollectedMovie[]>('movies')
   const isCollectedMoviesExist = collectedMovies && collectedMovies?.length > 0
   const [selectedMovieId, setSelectedMovieId] = useState('')
 

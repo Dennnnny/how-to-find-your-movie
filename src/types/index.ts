@@ -75,9 +75,9 @@ export type TmdbMovieDetail = {
   vote_count: number
 }
 
-// localstorage favorite types
+// localstorage collected-movie types
 
-export type FavoriteMovie = {
+export type CollectedMovie = {
   id: string
   title: string
   thumbnail: string

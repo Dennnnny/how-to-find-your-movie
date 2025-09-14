@@ -3,12 +3,12 @@ import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import FavoritePage from '@/pages/FavoritePage'
 import type { DragEndEvent } from '@dnd-kit/core'
-import type { FavoriteMovie } from '@/types'
+import type { CollectedMovie } from '@/types'
 
 // 使用 vi.hoisted 定義 mock 函數
 const mocks = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
-  mockGetValue: null as FavoriteMovie[] | null,
+  mockGetValue: null as CollectedMovie[] | null,
   mockSetValue: vi.fn(),
 }))
 
@@ -63,7 +63,7 @@ vi.mock('@dnd-kit/core', () => ({
 }))
 
 // 模擬電影資料
-const mockMovies: FavoriteMovie[] = [
+const mockMovies: CollectedMovie[] = [
   { id: '1', title: 'Movie 1', thumbnail: 'https://movie1_poster.jpg' },
   { id: '2', title: 'Movie 2', thumbnail: 'https://movie2_poster.jpg' },
   { id: '3', title: 'Movie 3', thumbnail: 'https://movie3_poster.jpg' },

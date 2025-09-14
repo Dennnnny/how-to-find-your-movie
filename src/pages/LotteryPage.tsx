@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
-import type { FavoriteMovie } from '@/types'
+import type { CollectedMovie } from '@/types'
 import { Link } from 'react-router'
 import { confetti } from '@/utils'
 
 export default function LotteryPage() {
   const [spinning, setSpinning] = useState(false)
-  const [result, setResult] = useState<FavoriteMovie | null>(null)
+  const [result, setResult] = useState<CollectedMovie | null>(null)
   const [animationKey, setAnimationKey] = useState(0)
-  const [slotItems, setSlotItems] = useState<FavoriteMovie[]>([])
-  const { getValue } = useLocalStorage<FavoriteMovie[]>('movies')
+  const [slotItems, setSlotItems] = useState<CollectedMovie[]>([])
+  const { getValue } = useLocalStorage<CollectedMovie[]>('movies')
   const collectedMovies = getValue ?? []
   const isCollectedMoviesExist = collectedMovies.length > 0
   const isSlotSpinned = slotItems.length > 0
@@ -24,7 +24,7 @@ export default function LotteryPage() {
     const winner = collectedMovies[Math.floor(Math.random() * collectedMovies.length)]
     const rollingSize = Math.max(collectedMovies.length, DEFAULT_ROLLING_SIZES)
 
-    const rollingItems: FavoriteMovie[] = [
+    const rollingItems: CollectedMovie[] = [
       ...Array(rollingSize)
         .fill(null)
         .map((_, index) => collectedMovies[index % collectedMovies.length]),

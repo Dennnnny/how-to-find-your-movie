@@ -1,22 +1,22 @@
-import type { FavoriteMovie, TmdbMovie } from '@/types'
+import type { CollectedMovie, TmdbMovie } from '@/types'
 import { getMoviePoster } from '@/utils'
 import { useNavigate } from 'react-router'
 
 export default function MovieCard({
   movie,
-  favoriteMovies,
+  collectedMovies,
   onCollect,
 }: {
   movie: TmdbMovie
-  favoriteMovies?: FavoriteMovie[]
+  collectedMovies?: CollectedMovie[]
   onCollect: (
-    value: FavoriteMovie[] | ((val: FavoriteMovie[] | undefined) => FavoriteMovie[])
+    value: CollectedMovie[] | ((val: CollectedMovie[] | undefined) => CollectedMovie[])
   ) => void
 }) {
   const navigate = useNavigate()
   const poster = getMoviePoster(movie.poster_path)
 
-  const isCollected = favoriteMovies?.some(_movie => _movie.id === `${movie.id}`)
+  const isCollected = collectedMovies?.some(_movie => _movie.id === `${movie.id}`)
   const showVotedRating = movie.vote_average > 0
 
   return (
@@ -41,10 +41,10 @@ export default function MovieCard({
           onClick={e => {
             e.stopPropagation()
             if (isCollected) {
-              const deletedMovie = favoriteMovies?.filter(prev => prev.id !== `${movie.id}`) ?? []
+              const deletedMovie = collectedMovies?.filter(prev => prev.id !== `${movie.id}`) ?? []
               onCollect(deletedMovie)
             } else {
-              const prevMovie = favoriteMovies ?? []
+              const prevMovie = collectedMovies ?? []
               onCollect([
                 ...prevMovie,
                 { id: `${movie.id}`, title: movie.title, thumbnail: poster },

@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import SearchPage from '@/pages/SearchPage'
-import type { FavoriteMovie } from '@/types'
+import type { CollectedMovie } from '@/types'
 import { TMDB_IMG_URL_BASE } from '@/utils'
 
 const mocks = vi.hoisted(() => ({
@@ -216,7 +216,7 @@ describe('SearchPage', () => {
     })
 
     it('收藏按鈕應該添加到現有的收藏清單中', () => {
-      const existingFavorites: FavoriteMovie[] = [
+      const existingFavorites: CollectedMovie[] = [
         {
           id: '999',
           title: 'Existing Movie',

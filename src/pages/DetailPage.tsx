@@ -1,7 +1,7 @@
 import Loading from '@/components/Loading'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useMovieDetail } from '@/hooks/useMovieDetail'
-import type { FavoriteMovie } from '@/types'
+import type { CollectedMovie } from '@/types'
 import { getMoviePoster } from '@/utils'
 import { useNavigate, useParams } from 'react-router'
 
@@ -9,7 +9,7 @@ export default function DetailPage() {
   const { movieId } = useParams()
   const { movieDetail, isLoading, error } = useMovieDetail(movieId)
   const navigate = useNavigate()
-  const { getValue: collectedMovies, setValue } = useLocalStorage<FavoriteMovie[]>('movies')
+  const { getValue: collectedMovies, setValue } = useLocalStorage<CollectedMovie[]>('movies')
 
   const isMovieCollected = collectedMovies?.some(movie => movie.id === `${movieDetail?.id}`)
 
