@@ -98,6 +98,9 @@ export default function SearchInput() {
                     key={_keyword}
                     onClick={() => {
                       navigate(`/search?query=${encodeURIComponent(_keyword)}`)
+                      if (searchOpen) {
+                        setSearchOpen(false)
+                      }
                     }}
                   >
                     <div className='flex items-center'>

@@ -43,18 +43,23 @@ export default function Header() {
 
   return (
     <header className='flex justify-between items-center p-4 bg-[#f8f8f8] dark:bg-[#171717] text-[#202124] dark:text-[#e8e8e8]'>
-      <Link to='/'>
+      <Link to='/' data-testid='logo'>
         <img className='w-8 h-8' src='/logo.svg' />
       </Link>
       {showSearchInput && <SearchInput />}
       <div className='relative'>
-        <button id='menu' onClick={toggleMenu} className='focus:outline-none cursor-pointer'>
+        <button
+          data-testid='menu-toggle'
+          onClick={toggleMenu}
+          className='focus:outline-none cursor-pointer'
+        >
           👤
         </button>
         {isMenuOpen && (
           <>
             {/* Desktop Dropdown Menu */}
             <div
+              data-testid='desktop-menu'
               ref={menuRef}
               className='hidden md:block absolute right-0 mt-2 w-48 bg-white dark:bg-[#202124] border border-gray-200 dark:border-gray-700 rounded-md shadow-lg z-20'
             >
@@ -81,6 +86,7 @@ export default function Header() {
             </div>
             {/* Mobile Hamburger Menu */}
             <div
+              data-testid='mobile-menu'
               ref={menuRef}
               className='md:hidden fixed inset-0 bg-white dark:bg-[#202124] z-20 flex flex-col items-center justify-center'
             >
