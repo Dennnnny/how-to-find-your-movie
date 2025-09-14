@@ -211,8 +211,9 @@ describe('SearchInput', () => {
 
       fireEvent.focus(screen.getByTestId('search-input'))
 
-      const menuLotteryButton = screen.getByTestId('menu-lottery-btn')
-      expect(menuLotteryButton).toHaveAttribute('href', '/lottery')
+      fireEvent.click(screen.getByTestId('menu-lottery-btn'))
+
+      expect(mocks.mockNavigate).toHaveBeenCalledWith('/lottery')
     })
   })
 })

@@ -99,7 +99,7 @@ describe('FavoritePage', () => {
 
       fireEvent.click(goTofindButton)
 
-      expect(goTofindButton).toHaveAttribute('href', '/')
+      expect(mocks.mockNavigate).toHaveBeenCalledWith('/')
     })
   })
 
@@ -125,7 +125,9 @@ describe('FavoritePage', () => {
       const linkToMovieDetail = screen.getByTestId('go-to-detail')
 
       expect(detailInfo).toBeInTheDocument()
-      expect(linkToMovieDetail).toHaveAttribute('href', '/movie/1')
+
+      fireEvent.click(linkToMovieDetail)
+      expect(mocks.mockNavigate).toHaveBeenCalledWith('/movie/1')
     })
 
     it('點擊刪除按鈕時，應該從收藏清單移除電影', () => {

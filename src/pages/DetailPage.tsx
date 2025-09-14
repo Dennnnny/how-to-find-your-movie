@@ -1,3 +1,4 @@
+import LinkButton from '@/components/LinkButton'
 import Loading from '@/components/Loading'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useMovieDetail } from '@/hooks/useMovieDetail'
@@ -46,12 +47,7 @@ export default function DetailPage() {
         <div className='text-center'>
           <h2 className='text-2xl font-bold mb-4'>錯誤</h2>
           <p className='text-gray-400'>{error?.message || '無法載入電影資訊'}</p>
-          <button
-            className='mt-6 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700'
-            onClick={() => navigate(-1)}
-          >
-            返回
-          </button>
+          <LinkButton to={-1}>返回</LinkButton>
         </div>
       </div>
     )

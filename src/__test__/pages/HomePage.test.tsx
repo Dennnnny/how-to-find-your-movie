@@ -76,12 +76,14 @@ describe('HomePage', () => {
       rerender(<HomePage />)
 
       const searchLink = screen.getByTestId('search-btn')
-      expect(searchLink).toHaveAttribute('href', `/search?query=${encodeURIComponent(keyword)}`)
 
       act(() => {
         fireEvent.click(searchLink)
       })
 
+      expect(mocks.mockNavigate).toHaveBeenCalledWith(
+        `/search?query=${encodeURIComponent(keyword)}`
+      )
       expect(mocks.mockAddKeywordToHistory).toHaveBeenCalledWith(keyword)
     })
 
@@ -117,9 +119,9 @@ describe('HomePage', () => {
         nativeEvent: { isComposing: false },
       })
 
-      const searchLink = screen.getByTestId('search-btn')
-      expect(searchLink).toHaveAttribute('href', `/search?query=${encodeURIComponent(keyword)}`)
-
+      expect(mocks.mockNavigate).toHaveBeenCalledWith(
+        `/search?query=${encodeURIComponent(keyword)}`
+      )
       expect(mocks.mockAddKeywordToHistory).toHaveBeenCalledWith(keyword)
     })
 
@@ -129,7 +131,7 @@ describe('HomePage', () => {
       const luckyButton = screen.getByTestId('lottery-btn')
       fireEvent.click(luckyButton)
 
-      expect(luckyButton).toHaveAttribute('href', '/lottery')
+      expect(mocks.mockNavigate).toHaveBeenCalledWith('/lottery')
     })
   })
 })

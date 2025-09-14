@@ -8,7 +8,17 @@ import type { CollectedMovie } from '@/types'
 const mocks = vi.hoisted(() => ({
   mockGetValue: null as CollectedMovie[] | null,
   mockConfetti: vi.fn(),
+  mockNavigate: vi.fn(),
 }))
+
+// Mock useNavigate
+vi.mock('react-router', async importOriginal => {
+  const actual = await importOriginal<typeof import('react-router')>()
+  return {
+    ...actual,
+    useNavigate: () => mocks.mockNavigate,
+  }
+})
 
 // Mock framer-motion
 vi.mock('framer-motion', () => ({
@@ -61,7 +71,9 @@ describe('LotteryPage', () => {
       expect(screen.getByText('還沒有收藏任何電影喔')).toBeInTheDocument()
       const goFindButton = screen.getByTestId('go-find-button')
       expect(goFindButton).toBeInTheDocument()
-      expect(goFindButton).toHaveAttribute('href', '/')
+
+      fireEvent.click(goFindButton)
+      expect(mocks.mockNavigate).toHaveBeenCalledWith('/')
     })
   })
 
