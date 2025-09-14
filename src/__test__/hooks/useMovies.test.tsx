@@ -304,7 +304,7 @@ describe('useMovies', () => {
     it('應該處理 API 錯誤', async () => {
       server.use(
         http.get(`${TMDB_API_BASE}/search/movie`, () => {
-          return new HttpResponse(null, { status: 500 })
+          return HttpResponse.json({ error: '' }, { status: 444, statusText: 'something worng' })
         })
       )
 
@@ -316,7 +316,9 @@ describe('useMovies', () => {
         expect(result.current.error).toBeDefined()
       })
 
-      expect(result.current.error?.message).toBe('API request failed')
+      expect(result.current.error?.message).toBe(
+        '電影資料庫 API 出現錯誤, 狀態 = 444, 訊息 = something worng'
+      )
       expect(result.current.movies).toHaveLength(0)
     })
 

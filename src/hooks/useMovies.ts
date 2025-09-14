@@ -12,7 +12,9 @@ const fetcher = async (url: string): Promise<TmdbResponse> => {
   }
   const response = await fetch(url, options)
   if (!response.ok) {
-    throw new Error('API request failed')
+    throw new Error(
+      `電影資料庫 API 出現錯誤, 狀態 = ${response.status}, 訊息 = ${response.statusText}`
+    )
   }
   return response.json()
 }
