@@ -95,9 +95,11 @@ describe('FavoritePage', () => {
 
       render(<FavoritePage />, { wrapper: RouterWrapper })
 
-      fireEvent.click(screen.getByTestId('go-find-button'))
+      const goTofindButton = screen.getByTestId('go-find-button')
 
-      expect(mocks.mockNavigate).toHaveBeenCalledWith('/')
+      fireEvent.click(goTofindButton)
+
+      expect(goTofindButton).toHaveAttribute('href', '/')
     })
   })
 

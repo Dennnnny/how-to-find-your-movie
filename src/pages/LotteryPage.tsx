@@ -4,6 +4,7 @@ import { useLocalStorage } from '@/hooks/useLocalStorage'
 import type { CollectedMovie } from '@/types'
 import { Link } from 'react-router'
 import { confetti } from '@/utils'
+import LinkButton from '@/components/LinkButton'
 
 export default function LotteryPage() {
   const [spinning, setSpinning] = useState(false)
@@ -44,13 +45,9 @@ export default function LotteryPage() {
   return !isCollectedMoviesExist ? (
     <div className='flex flex-col pt-40 items-center gap-4 h-full'>
       <p>還沒有收藏任何電影喔</p>
-      <Link
-        data-testid='go-find-button'
-        className='px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-150'
-        to='/'
-      >
+      <LinkButton data-testid='go-find-button' to='/'>
         馬上去找找
-      </Link>
+      </LinkButton>
     </div>
   ) : (
     <div className='flex flex-col pt-40 items-center gap-4 h-full'>

@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router'
 import {
   DndContext,
   closestCenter,
@@ -101,7 +100,6 @@ const DraggableMovie = ({
 }
 
 export default function FavoritePage() {
-  const navigate = useNavigate()
   const { getValue: collectedMovies, setValue } = useLocalStorage<CollectedMovie[]>('movies')
   const isCollectedMoviesExist = collectedMovies && collectedMovies?.length > 0
   const [selectedMovieId, setSelectedMovieId] = useState('')
@@ -144,13 +142,9 @@ export default function FavoritePage() {
           <p data-testid='empty-message' className='text-2xl text-gray-600'>
             還沒有收藏任何電影
           </p>
-          <button
-            data-testid='go-find-button'
-            className='px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-150'
-            onClick={() => navigate('/')}
-          >
+          <LinkButton data-testid='go-find-button' to='/'>
             馬上去找找
-          </button>
+          </LinkButton>
         </div>
       ) : (
         <DndContext
